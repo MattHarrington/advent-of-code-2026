@@ -1,28 +1,11 @@
 @page "/day/01"
 
-<PageTitle>@Day.Label · @Day.Title | Advent of Code 2026</PageTitle>
-<SiteHeader>
-    <button class="quiet" popovertarget="guide">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9.3 9a2.7 2.7 0 1 1 4.4 2.1Q12 12 12 13.5M12 17h.01" />
-        </svg>
-        How it works
-    </button>
-</SiteHeader>
-
-<aside id="guide" popover="auto" aria-labelledby="guide-title">
-    <div class="row">
-        <h2 id="guide-title">How it works</h2>
-        <button class="quiet" popovertarget="guide" aria-label="Close">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
-        </button>
-    </div>
+<SolverHeader Day="Day">
     <p>Paste one integer per line or open a text file. Include at least three distinct IDs.</p>
     <p>The solver counts each ID and ranks them from most to least frequent. Ties keep the order in which IDs first appear.</p>
     <p>Part 1 multiplies the first three IDs. Part 2 multiplies the last three. The counts below each ID show how often it appears.</p>
     <p>Reset restores the bundled Day 01 input. All calculations run in your browser.</p>
-</aside>
+</SolverHeader>
 
 <main>
     <div class="hero">

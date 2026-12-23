@@ -1,0 +1,24 @@
+<ol class="route-preview" aria-label="@(Program.Length > Limit ? "First five moves" : "Moves")">
+    <li>
+        <span class="waypoint" data-color="r">r</span>
+        <small>Start</small>
+    </li>
+    @for (var i = 0; i < Math.Min(Program.Length, Limit); i++)
+    {
+        var previous = i == 0 ? 'r' : Program[i - 1];
+        var next = Program[i];
+        <li>
+            <span class="waypoint" data-color="@next">@next</span>
+            <small>+@Solver.Steps(previous, next)</small>
+        </li>
+    }
+    @if (Program.Length > Limit)
+    {
+        <li aria-label="More moves">…</li>
+    }
+</ol>
+
+@code {
+    private const int Limit = 5;
+    [Parameter, EditorRequired] public string Program { get; set; } = "";
+}

@@ -28,6 +28,7 @@ public class CalendarTests : BunitContext
         var solved = app.FindAll(".calendar a.solved");
 
         Assert.Contains(solved, link => link.TextContent.Contains("ID Frequencies"));
+        Assert.Contains(solved, link => link.TextContent.Contains("Fulminating Farmland"));
         Assert.Contains($"{solved.Count} of 12 solved", app.Find(".progress").TextContent);
         Assert.Equal(solved.Count, app.FindAll(".segments .complete").Count);
     }

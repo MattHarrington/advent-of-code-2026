@@ -1,3 +1,131 @@
 @page "/day/02"
 
-<DayPlaceholder Number="2" />
+<SolverHeader Day="Day">
+    <p>The robot starts on red. Each instruction sends it forward to the next waypoint of that color. Repeating a color takes six steps.</p>
+    <p>Part 1 follows your program in order. Part 2 uses the same instructions in an order that maximizes the distance.</p>
+    <p>Group matching colors to get six steps per repeat. Visit the groups in reverse cycle order, starting with red, to lose as few steps as possible between groups.</p>
+    <p>Each preview shows up to five moves. The answers include the whole program.</p>
+    <p><a class="back" href="https://adventofcode.com/2026/day/2" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
+</SolverHeader>
+
+<main class="farmland">
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>How far can the farm robot travel between waypoints?</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 5l7 7-7 7M12 19h8" />
+                    </svg>
+                    Robot program
+                </h2>
+                <select aria-label="Choose an example or your own input" @bind="example" @bind:after="LoadExample">
+                    <option value="">Your input</option>
+                    <optgroup label="Part 1 examples">
+                        @foreach (var sample in PartOneExamples)
+                        {
+                            <option value="@sample">Example · @sample</option>
+                        }
+                    </optgroup>
+                    <optgroup label="Part 2 examples">
+                        @foreach (var sample in PartTwoExamples)
+                        {
+                            <option value="@sample">Example · @sample</option>
+                        }
+                    </optgroup>
+                </select>
+            </div>
+            <p class="input-hint" id="program-help">Paste your program or select an example. Spaces and line breaks are ignored.</p>
+            <div class="waypoints" aria-label="Repeating waypoint colors">
+                @foreach (var color in Solver.Waypoints)
+                {
+                    <span class="waypoint" data-color="@color">@color</span>
+                }
+            </div>
+            <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="program-help"
+                      aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
+                      autocapitalize="off" autocomplete="off" spellcheck="false"
+                      @bind="input" @bind:event="oninput" @bind:after="Edited"></textarea>
+            <div class="row stats">
+                <span>@instructionCount.ToString("N0") @(instructionCount == 1 ? "instruction" : "instructions")</span>
+                <button class="quiet" @onclick="Clear">Clear</button>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13 8a1.5 1.5 0 0 1 0 2.5l-13 8A1.5 1.5 0 0 1 5 20Z" />
+                </svg>
+                Run solver
+            </button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <ResultCard Part="1" Description="Original distance" Value="solution?.Part1">
+                <RoutePreview Program="@(solution!.Program)" />
+            </ResultCard>
+            <ResultCard Part="2" Description="Maximum distance" Value="solution?.Part2">
+                <RoutePreview Program="@(solution!.LongestProgram)" />
+            </ResultCard>
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(2);
+    private static readonly string[] PartOneExamples = ["obbvb", "roygbv", "vbgyor", "vvvvvv"];
+    private static readonly string[] PartTwoExamples = ["rybryb", "vrvbvg", "groovyyoyo", "roygbvroygbvroygbv"];
+    private ElementReference editor;
+    private string example = PartOneExamples[0];
+    private string input = "";
+    private int instructionCount;
+    private Solution? solution;
+    private string? error;
+
+    protected override void OnInitialized() => LoadExample();
+
+    private void LoadExample()
+    {
+        input = example;
+        instructionCount = input.Length;
+        error = null;
+        solution = input.Length == 0 ? null : Solver.Solve(input);
+    }
+
+    private void Edited()
+    {
+        example = "";
+        solution = null;
+        error = null;
+        instructionCount = input.Count(c => !char.IsWhiteSpace(c));
+    }
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
+
+    private void Run()
+    {
+        try
+        {
+            solution = Solver.Solve(input);
+            error = null;
+        }
+        catch (InvalidDataException ex)
+        {
+            solution = null;
+            error = ex.Message;
+        }
+    }
+}

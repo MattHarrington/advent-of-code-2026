@@ -1,0 +1,56 @@
+@inject IJSRuntime JS
+
+<section class="panel answer" aria-labelledby="part-@Part">
+    <div class="row">
+        <h2 id="part-@Part">
+            <img src="star.svg" width="23" height="23" alt="" />
+            Part @Part
+            <span>@Description</span>
+        </h2>
+        @if (Value != null)
+        {
+            <button class="quiet copy" @onclick="Copy" aria-label="Copy Part @Part answer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="8" y="8" width="12" height="13" rx="2" />
+                    <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2" />
+                </svg>
+                <span>@copyLabel</span>
+            </button>
+        }
+    </div>
+    @if (Value is long answer)
+    {
+        <output @key="answer" class="@(answer.ToString().Length > 14 ? "long" : null)">@answer</output>
+        @ChildContent
+    }
+    else
+    {
+        <p class="pending">Run the solver to see this answer.</p>
+    }
+</section>
+
+@code {
+    [Parameter] public int Part { get; set; }
+    [Parameter] public string Description { get; set; } = "";
+    [Parameter] public long? Value { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string copyLabel = "Copy";
+
+    private async Task Copy()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value.ToString());
+            copyLabel = "Copied";
+        }
+        catch (JSException)
+        {
+            copyLabel = "Copy failed";
+        }
+
+        StateHasChanged();
+        await Task.Delay(1500);
+        copyLabel = "Copy";
+    }
+}
