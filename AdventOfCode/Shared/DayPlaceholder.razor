@@ -1,0 +1,33 @@
+<PageTitle>@Day.Label | Advent of Code 2026</PageTitle>
+<SiteHeader />
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <div class="day">December 2026</div>
+            <h1>@Day.Label</h1>
+            <p>This puzzle’s solution is coming soon.</p>
+        </div>
+    </div>
+    <div class="container placeholder">
+        <DayIcon Number="Number" />
+        <nav aria-label="Adjacent days">
+            @if (Number > 1)
+            {
+                var previous = PuzzleDay.Get(Number - 1);
+                <a href="@previous.Url" rel="prev">← @previous.Label</a>
+            }
+            <a class="back" href="/">Puzzle calendar</a>
+            @if (Number < PuzzleDay.All.Count)
+            {
+                var next = PuzzleDay.Get(Number + 1);
+                <a href="@next.Url" rel="next">@next.Label →</a>
+            }
+        </nav>
+    </div>
+</main>
+
+@code {
+    [Parameter, EditorRequired] public int Number { get; set; }
+    private PuzzleDay Day => PuzzleDay.Get(Number);
+}

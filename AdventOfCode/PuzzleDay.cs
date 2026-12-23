@@ -1,0 +1,25 @@
+namespace AdventOfCode;
+
+public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = false)
+{
+    public string Label => $"Day {Number:D2}";
+    public string Url => $"/day/{Number:D2}";
+
+    public static IReadOnlyList<PuzzleDay> All { get; } =
+    [
+        new(1, "ID Frequencies", Solved: true),
+        new(2),
+        new(3),
+        new(4),
+        new(5),
+        new(6),
+        new(7),
+        new(8),
+        new(9),
+        new(10),
+        new(11),
+        new(12)
+    ];
+
+    public static PuzzleDay Get(int number) => All[number - 1];
+}

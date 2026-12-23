@@ -1,0 +1,170 @@
+@page "/day/01"
+
+<PageTitle>@Day.Label · @Day.Title | Advent of Code 2026</PageTitle>
+<SiteHeader>
+    <button class="quiet" popovertarget="guide">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.3 9a2.7 2.7 0 1 1 4.4 2.1Q12 12 12 13.5M12 17h.01" />
+        </svg>
+        How it works
+    </button>
+</SiteHeader>
+
+<aside id="guide" popover="auto" aria-labelledby="guide-title">
+    <div class="row">
+        <h2 id="guide-title">How it works</h2>
+        <button class="quiet" popovertarget="guide" aria-label="Close">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+    </div>
+    <p>Paste one integer per line or open a text file. Include at least three distinct IDs.</p>
+    <p>The solver counts each ID and ranks them from most to least frequent. Ties keep the order in which IDs first appear.</p>
+    <p>Part 1 multiplies the first three IDs. Part 2 multiplies the last three. The counts below each ID show how often it appears.</p>
+    <p>Reset restores the bundled Day 01 input. All calculations run in your browser.</p>
+</aside>
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>Find the three most and least frequent IDs in your input.</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5" />
+                    </svg>
+                    Puzzle input
+                </h2>
+                <label class="file-button">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+                    </svg>
+                    Open file
+                    <InputFile @key="editorVersion" OnChange="OpenFile" disabled="@readingFile" />
+                </label>
+            </div>
+            <div class="editor" @key="editorVersion">
+                <pre aria-hidden="true">@numbers</pre>
+                <textarea id="ids" aria-labelledby="input-title" aria-invalid="@(error == null ? "false" : "true")"
+                          placeholder="Enter one ID per line" spellcheck="false" wrap="off"
+                          disabled="@readingFile" @bind="input" @bind:event="oninput" @bind:after="Edited"
+                          onscroll="this.previousElementSibling.scrollTop = this.scrollTop"></textarea>
+            </div>
+            <div class="row stats">
+                <div>
+                    @lineCount.ToString("N0") @(lineCount == 1 ? "line" : "lines")
+                    @if (solution != null)
+                    {
+                        <span class="dot">·</span><span>@solution.UniqueIds.ToString("N0") unique IDs</span>
+                    }
+                </div>
+                <button class="quiet" @onclick="Reset" disabled="@readingFile">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7" />
+                    </svg>
+                    Reset
+                </button>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run" disabled="@readingFile">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13 8a1.5 1.5 0 0 1 0 2.5l-13 8A1.5 1.5 0 0 1 5 20Z" />
+                </svg>
+                @(readingFile ? "Reading file…" : "Run solver")
+            </button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <AnswerCard Part="1" Description="Most frequent IDs" Result="solution?.Part1" />
+            <AnswerCard Part="2" Description="Least frequent IDs" Result="solution?.Part2" />
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(1);
+    private string original = "";
+    private string input = "";
+    private string numbers = "1";
+    private int editorLines = 1;
+    private string? error;
+    private Solution? solution;
+    private int editorVersion;
+    private int lineCount;
+    private bool readingFile;
+
+    protected override void OnInitialized()
+    {
+        using var reader = new StreamReader(typeof(Day01Page).Assembly.GetManifestResourceStream(typeof(Day01Page), "day01_input")!);
+        original = reader.ReadToEnd();
+        Reset();
+    }
+
+    private void Reset() => Load(original);
+
+    private void Load(string text)
+    {
+        editorVersion++;
+        input = text.ReplaceLineEndings("\n");
+        Edited();
+        Run();
+    }
+
+    private void Edited()
+    {
+        solution = null;
+        error = null;
+        // A trailing newline adds an empty row in the editor but isn't an extra ID.
+        var lines = input.Count(c => c == '\n') + 1;
+        lineCount = input.Length == 0 || input.EndsWith('\n') ? lines - 1 : lines;
+        if (lines != editorLines)
+        {
+            editorLines = lines;
+            numbers = string.Join("\n", Enumerable.Range(1, lines));
+        }
+    }
+
+    private void Run()
+    {
+        error = null;
+        try
+        {
+            solution = Solver.Solve(input);
+        }
+        catch (InvalidDataException ex)
+        {
+            error = ex.Message;
+        }
+        catch (OverflowException)
+        {
+            error = "The product exceeds the range of a 64-bit integer.";
+        }
+    }
+
+    private async Task OpenFile(InputFileChangeEventArgs args)
+    {
+        readingFile = true;
+        try
+        {
+            using var reader = new StreamReader(args.File.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+            Load(await reader.ReadToEndAsync());
+        }
+        catch (Exception ex) when (ex is IOException or JSException)
+        {
+            error = "Could not open this file. Choose a text file up to 5 MB.";
+        }
+        finally
+        {
+            readingFile = false;
+        }
+    }
+}

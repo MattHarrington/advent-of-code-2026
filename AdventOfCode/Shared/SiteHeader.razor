@@ -1,0 +1,38 @@
+<header>
+    <div class="container bar">
+        <a href="/" class="brand">
+            <img src="tree.svg" width="32" height="36" alt="" />
+            Advent of Code <span>2026</span>
+        </a>
+        @if (Home)
+        {
+            <div class="progress">
+                <img src="star.svg" width="18" height="18" alt="" />
+                <span>@PuzzleDay.All.Count(day => day.Solved) of @PuzzleDay.All.Count solved</span>
+                <div class="segments" aria-hidden="true">
+                    @foreach (var day in PuzzleDay.All)
+                    {
+                        <span class="@(day.Solved ? "complete" : null)"></span>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <nav class="actions" aria-label="Puzzle navigation">
+                @ChildContent
+                <a class="quiet" href="/">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+                    </svg>
+                    All days
+                </a>
+            </nav>
+        }
+    </div>
+</header>
+
+@code {
+    [Parameter] public bool Home { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

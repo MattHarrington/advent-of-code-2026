@@ -2,10 +2,18 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build day01",
+            "label": "build Advent of Code",
             "type": "process",
             "command": "dotnet",
-            "args": ["build", "${workspaceFolder}/day01/day01.csproj"],
+            "args": ["build", "${workspaceFolder}/AdventOfCode/AdventOfCode.csproj"],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "test Advent of Code",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["test", "${workspaceFolder}/AdventOfCode.slnx"],
+            "group": "test",
             "problemMatcher": "$msCompile"
         }
     ]

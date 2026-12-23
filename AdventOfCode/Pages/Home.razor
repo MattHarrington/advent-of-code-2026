@@ -1,0 +1,35 @@
+@page "/"
+
+<PageTitle>Puzzle calendar | Advent of Code 2026</PageTitle>
+<SiteHeader Home />
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <div class="day">December 2026</div>
+            <h1>Puzzle calendar</h1>
+            <p>Choose a day to explore its puzzle and solution.</p>
+        </div>
+    </div>
+    <nav class="calendar container" aria-label="Puzzle calendar">
+        @foreach (var day in PuzzleDay.All)
+        {
+            <a class="tile @(day.Solved ? "solved" : null)" href="@day.Url">
+                <DayIcon Number="day.Number" />
+                <div class="tile-label">
+                    <strong>
+                        @day.Label
+                        @if (day.Solved)
+                        {
+                            <img src="star.svg" width="16" height="16" alt="Solved" />
+                        }
+                    </strong>
+                    <span>@(day.Title ?? "Coming soon")</span>
+                </div>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="m9 5 7 7-7 7" />
+                </svg>
+            </a>
+        }
+    </nav>
+</main>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Evergreen -->
+  <symbol id="day-1" viewBox="0 0 24 24">
+    <path fill="#d68854" d="M10 18h4v5h-4z"/>
+    <path fill="#21af85" d="M11 4h2v2h2v2h2v2h-2v1h2v2h2v2h-2v1h2v2h2v2H3v-2h2v-2h2v-1H5v-2h2v-2h2v-1H7V8h2V6h2z"/>
+    <path fill="#71efbc" d="M11 5h2v2h-2v2H9v1H7V8h2V6h2zm-2 5h4v1h-2v2H8v2H5v-2h2v-2h2zm-2 5h6v1h-3v2H7v1H3v-1h2v-2h2z"/>
+    <path fill="#ffcf50" d="M11 1h2v2h2v1h-2v2h-2V4H9V3h2zm3 11h2v2h-2zM7 17h2v2H7z"/>
+    <path fill="#ff6c68" d="M10 8h2v2h-2zm4 9h2v2h-2zM8 13h2v2H8z"/>
+  </symbol>
+  <!-- Present -->
+  <symbol id="day-2" viewBox="0 0 24 24">
+    <path fill="#ff6a72" d="M4 9h16v12H4zM2 7h20v5H2z"/>
+    <path fill="#b83551" d="M4 12h16v2H4zm14 2h2v7H4v-2h14z"/>
+    <path fill="#ffa3a3" d="M3 7h17v1H3zM5 14h2v4H5z"/>
+    <path fill="#ffca55" fill-rule="evenodd" d="M5 2h5v2h4V2h5v5h-5v14h-4V7H5zm2 2v2h3V4zm7 0v2h3V4z"/>
+    <path fill="#fff1aa" d="M10 7h2v5h-2zm0 7h2v5h-2z"/>
+  </symbol>
+  <!-- Snowman -->
+  <symbol id="day-3" viewBox="0 0 24 24">
+    <path fill="#b3d7ed" d="M8 6h8v1h1v4h-2v2h3v2h2v5h-2v2H6v-2H4v-5h2v-2h3v-2H7V7h1z"/>
+    <path fill="#f2f9ff" d="M8 6h7v5H8zm0 8h8v2h1v3h-2v2H6v-2H5v-3h2v-1h1z"/>
+    <path fill="#4c6796" d="M8 1h8v4h3v2H5V5h3z"/>
+    <path fill="#ed5960" d="M8 4h8v1H8zM6 11h12v3h-2v4h-2v-4H6z"/>
+    <path fill="#162643" d="M9 8h1v1H9zm4 0h1v1h-1zm-2 7h2v2h-2zm0 3h2v2h-2z"/>
+    <path fill="#ff8e42" d="M8 10h4v1H8z"/>
+  </symbol>
+  <!-- Candy cane -->
+  <symbol id="day-4" viewBox="0 0 24 24">
+    <path fill="#f4f6ff" d="M11 2h7v2h2v2h1v4h-2v2h-4V8h1V6h-4v4h-1v3H9v4H7v4H5v1H2v-4h2v-4h2v-4h2V6h1V4h2z"/>
+    <path fill="#ff5e70" d="M12 2h3v4h-3zm8 4h1v3h-5V7h2V6zM8 7h2v1h2v2h-2V9H8zm-2 5h2v1h2v2H8v-1H6zm-2 5h2v1h2v2H6v-1H4z"/>
+  </symbol>
+  <!-- Mitten -->
+  <symbol id="day-5" viewBox="0 0 24 24">
+    <path fill="#b173ee" d="M8 3h2V2h6v1h2v2h1v9h-1v3h-1v3H8v-3H6v-2H4v-2H3V9h3v2h1V5h1z"/>
+    <path fill="#7852bb" d="M17 5h2v10h-2v4H8v-2h7v-2h2z"/>
+    <path fill="#dfbeff" d="M8 5h2V3h4v2h-3v2H9v3H8z"/>
+    <path fill="#e8f4ff" d="M12 7h2v2h2v2h-2v2h-2v-2h-2V9h2zM7 18h11v4H7z"/>
+    <path fill="#94acd7" d="M7 21h11v1H7zm2-2h1v2H9zm4 0h1v2h-1z"/>
+  </symbol>
+  <!-- Bell -->
+  <symbol id="day-6" viewBox="0 0 24 24">
+    <path fill="#d78a38" d="M10 2h4v5h-4zm0 16h4v4h-4z"/>
+    <path fill="#ffc54b" d="M9 5h6v1h2v2h1v6h1v2h2v3H3v-3h2v-2h1V8h1V6h2z"/>
+    <path fill="#fff6ac" d="M10 7h3v2h-3v5H8V9h2zM4 16h14v1H4z"/>
+    <path fill="#e68a32" d="M15 7h2v2h1v5h1v2h-5v-2h2v-4h-1zM3 18h18v1H3z"/>
+    <path fill="#ef6065" d="M7 2h3v1h4V2h3v4h-3V5h-4v1H7z"/>
+  </symbol>
+  <!-- Cocoa -->
+  <symbol id="day-7" viewBox="0 0 24 24">
+    <path fill="#86a4c3" d="M6 1h2v3H6v2H4V3h2zm6 1h2v2h-1v2h-2V4h1z"/>
+    <path fill="#48bfb3" fill-rule="evenodd" d="M2 8h15v2h4v1h1v6h-2v1h-4v2h-2v1H5v-1H3v-2H2zm15 4v4h3v-4z"/>
+    <path fill="#95eee0" d="M2 8h15v2H2zm1 3h2v7H3z"/>
+    <path fill="#9c573c" d="M4 7h11v2H4z"/>
+    <path fill="#fff8dd" d="M5 6h3v2H5zm5 1h3v2h-3zm-3 6h2v1h1v-1h2v3h-1v1h-1v1H9v-1H8v-1H7z"/>
+  </symbol>
+  <!-- Snowflake -->
+  <symbol id="day-8" viewBox="0 0 24 24">
+    <path fill="#89d4ff" d="M11 1h2v22h-2zM1 11h22v2H1zM4 4h3v2h2v2h2v2H8V8H6V7H4zm13 0h3v3h-2v1h-2v2h-3V8h2V6h2zM4 17h2v-1h2v-2h3v2H9v2H7v2H4zm9-3h3v2h2v1h2v3h-3v-2h-2v-2h-2z"/>
+    <path fill="#e5faff" d="M8 3h2v2h4V3h2v2h-2v2h-4V5H8zm0 16h2v-2h4v2h2v2h-2v-2h-4v2H8zM3 8h2v2h2v4H5v2H3v-2h2v-4H3zm16 0h2v2h-2v4h2v2h-2v-2h-2v-4h2zM10 10h4v4h-4z"/>
+  </symbol>
+  <!-- Stocking -->
+  <symbol id="day-9" viewBox="0 0 24 24">
+    <path fill="#ec505e" d="M10 6h10v11h-2v2h-4v2h-4v1H5v-1H3v-6h2v-1h3v-1h2z"/>
+    <path fill="#b82e4f" d="M18 7h2v10h-2v2h-4v2h-4v1H6v-2h4v-1h3v-2h4v-3h1z"/>
+    <path fill="#edf7ff" d="M9 2h12v5H9zm7 11h4v4h-4zM3 15h3v2h2v5H5v-1H3z"/>
+    <path fill="#ffd66e" d="M14 8h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+  </symbol>
+  <!-- Gingerbread -->
+  <symbol id="day-10" viewBox="0 0 24 24">
+    <path fill="#d78848" d="M9 1h6v2h2v5h-2v2h6v1h1v3h-2v1h-5v1h2v2h2v4h-5v-2h-4v2H5v-4h2v-2h2v-1H4v-1H2v-3h1v-1h6V8H7V3h2z"/>
+    <path fill="#fff4d7" d="M9 4h2v2H9zm4 0h2v2h-2zm-3 3h4v1h-4zM5 10h2v5H5zm12 0h2v5h-2zM6 18h4v1H6zm8 0h4v1h-4z"/>
+    <path fill="#dc394b" d="M11 11h2v2h-2z"/>
+    <path fill="#1b825f" d="M11 15h2v2h-2z"/>
+  </symbol>
+  <!-- Candle -->
+  <symbol id="day-11" viewBox="0 0 24 24">
+    <path fill="#ff922f" d="M12 1h1v2h2v4h-2v1h-2V7H9V4h2V3h1z"/>
+    <path fill="#fff3a0" d="M11 4h2v4h-2zM8 9h8v12H8z"/>
+    <path fill="#ecab54" d="M14 12h2v9h-2zm-4 1h2v3h-2z"/>
+    <path fill="#fffce1" d="M8 9h8v2h-3v2h-3v-2H8z"/>
+    <path fill="#44b991" d="M3 16h4v2h3v3H5v-2H3zm11 2h3v-2h4v3h-2v2h-5z"/>
+    <path fill="#ff6978" d="M9 18h3v3H9zm4 1h3v3h-3z"/>
+  </symbol>
+  <!-- Ornament -->
+  <symbol id="day-12" viewBox="0 0 24 24">
+    <path fill="#ffd36d" d="M11 1h2v3h2v3H9V4h2z"/>
+    <path fill="#f7657c" d="M8 6h8v2h2v2h2v8h-2v2h-2v2H8v-2H6v-2H4v-8h2V8h2z"/>
+    <path fill="#bb3b65" d="M17 9h1v2h2v7h-2v2h-2v2H8v-2h6v-2h2v-2h1z"/>
+    <path fill="#ffd6cc" d="M8 8h3v2H9v2H7v-2h1z"/>
+    <path fill="#ffe396" d="M4 13h3v2h2v-2h2v-2h2v2h2v2h2v-2h3v2h-2v2h-3v-2h-2v-2h-2v2H9v2H6v-2H4z"/>
+  </symbol>
+</svg>

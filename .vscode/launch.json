@@ -2,13 +2,13 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Day 01 (Blazor WebAssembly)",
+            "name": "Advent of Code 2026 (Blazor WebAssembly)",
             "type": "blazorwasm",
             "request": "launch",
-            "cwd": "${workspaceFolder}/day01",
-            "projectPath": "${workspaceFolder}/day01/day01.csproj",
+            "cwd": "${workspaceFolder}/AdventOfCode",
+            "projectPath": "${workspaceFolder}/AdventOfCode/AdventOfCode.csproj",
             "url": "http://localhost:5144",
-            "preLaunchTask": "build day01"
+            "preLaunchTask": "build Advent of Code"
         }
     ]
 }
