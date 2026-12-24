@@ -1,9 +1,9 @@
 @page "/day/03"
 
 <SolverHeader Day="Day">
-    <p>A square counts when all four corners are trees and the sides follow the grid. Other trees can be anywhere, even inside the square or along its edges.</p>
-    <p>Pick two rows and mark the columns where both rows have a tree. If the rows are two steps apart, each pair of marked columns two steps apart makes a square with side length 2.</p>
-    <p>The solver repeats this for every pair of rows. Each square has just one top row and one left edge, so it counts once.</p>
+    <p>Part 1 counts grid-aligned squares with a tree at each corner. Part 2 includes those squares and every rotated square. Extra trees along an edge or inside a square are fine.</p>
+    <p>Imagine a grid-aligned square with a marker at each corner. Move all four markers one step clockwise along the edges. They still form a square. Check for trees after each step and stop just before the markers reach the next corners.</p>
+    <p>Every tilted square fits tightly inside exactly one grid-aligned square. Trying every size and position counts each square once.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/3" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -12,7 +12,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>How many grid-aligned squares have a tree at every corner?</p>
+            <p>How many squares have a tree at every corner?</p>
         </div>
     </div>
 
@@ -57,7 +57,7 @@
             </button>
         </section>
         <div class="answers" aria-live="polite">
-            <ResultCard Part="1" Description="Total squares" Value="solution?.Part1">
+            <ResultCard Part="1" Description="Grid-aligned squares" Value="solution?.Part1">
                 @if (solution is { Part1: > 0 })
                 {
                     var largestCount = solution.SquaresBySide.Max(group => group.Count);
@@ -84,6 +84,21 @@
                     <p class="pending">No four trees form a grid-aligned square.</p>
                 }
             </ResultCard>
+            <ResultCard Part="2" Description="All rotations" Value="solution?.Part2">
+                @if (solution != null)
+                {
+                    <div class="factors">
+                        <div class="factor">
+                            <strong>@solution.Part1.ToString("N0")</strong>
+                            <small>Grid-aligned</small>
+                        </div>
+                        <div class="factor">
+                            <strong>@solution.RotatedSquares.ToString("N0")</strong>
+                            <small>Rotated</small>
+                        </div>
+                    </div>
+                }
+            </ResultCard>
         </div>
     </div>
 </main>
@@ -101,7 +116,13 @@
         ["Overlapping"] = "#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#",
         ["Separate squares"] = ".##..\n.##.#\n.....\n#.##.\n..##.",
         ["Nine trees"] = "#.#.#\n.....\n#.#.#\n.....\n#.#.#",
-        ["Full forest"] = "#####\n#####\n#####\n#####\n#####"
+        ["Full forest"] = "#####\n#####\n#####\n#####\n#####",
+        ["Tilted square"] = ".#...\n....#\n.....\n#....\n...#.",
+        ["Diamond"] = "..#..\n.....\n#...#\n.....\n..#..",
+        ["Large tilt"] = "....#..\n.......\n#......\n.......\n......#\n.......\n..#....",
+        ["Spaced grid"] = "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#",
+        ["Tilted grid"] = "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..",
+        ["Full 7 × 7"] = "#######\n#######\n#######\n#######\n#######\n#######\n#######"
     };
 
     private ElementReference editor;

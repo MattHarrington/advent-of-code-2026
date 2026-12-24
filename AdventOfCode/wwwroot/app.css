@@ -340,8 +340,9 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     letter-spacing: calc(1.4em - 1ch);
     overflow-wrap: normal;
 }
-.forest .answers { grid-template-rows: auto; align-self: start; }
-.forest output { padding-block: 24px; }
+.forest .answers { grid-template-rows: auto auto; align-self: start; }
+.forest .factors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.forest .factor + .factor::before { content: "+"; }
 .square-counts { border-top: 1px solid var(--border); max-height: 18rem; overflow: auto; }
 .square-counts table { width: 100%; border-spacing: 0; text-align: right; }
 .square-counts thead th {

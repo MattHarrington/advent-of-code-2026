@@ -16,7 +16,7 @@ Open the [calendar](http://localhost:5144/). In VS Code, the **Advent of Code 20
 
 [Day 02 · Fulminating Farmland](http://localhost:5144/day/02) starts with `obbvb` from the [official puzzle](https://adventofcode.com/2026/day/2). Select **Clear**, paste a program using `r`, `o`, `y`, `g`, `b`, and `v`, then select **Run solver**. The first answer follows the original program. The second gives the maximum distance after rearrangement. Each preview shows the first five moves at most. The example picker also includes the [Part 2 examples](https://forum.elixirforum.com/t/advent-of-code-2026-day-2/77612).
 
-[Day 03 · Foggy Forest](http://localhost:5144/day/03) starts with the nine-tree example. Choose any of the ten examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares of every size and shows the totals by side length. The nine trees form four squares of side length 2 and one of side length 4.
+[Day 03 · Foggy Forest](http://localhost:5144/day/03) starts with the nine-tree example. Choose any of the 16 examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares by side length. Part 2 includes squares at every rotation. The nine trees form five grid-aligned squares and one diamond, giving six squares in total.
 
 Pasted and selected files stay in the browser. The app bundles `day01_input`, so anyone who can access a deployed copy can also read that input.
 

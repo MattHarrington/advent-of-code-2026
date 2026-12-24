@@ -2,9 +2,10 @@ using System.Numerics;
 
 namespace AdventOfCode.Days.Day03;
 
-public sealed record Solution(IReadOnlyList<(int Side, long Count)> SquaresBySide)
+public sealed record Solution(IReadOnlyList<(int Side, long Count)> SquaresBySide, long RotatedSquares)
 {
     public long Part1 { get; } = SquaresBySide.Sum(group => group.Count);
+    public long Part2 => Part1 + RotatedSquares;
 }
 
 public static class Solver
@@ -16,45 +17,66 @@ public static class Solver
         if (width == 0)
             throw new InvalidDataException("Enter a forest map.");
 
-        var trees = new BigInteger[rows.Length];
+        var trees = new ulong[rows.Length][];
         for (var y = 0; y < rows.Length; y++)
         {
             if (rows[y].Length != width)
                 throw new InvalidDataException($"Row {y + 1} has length {rows[y].Length}. All rows must have length {width}.");
 
-            trees[y] = TreeMask(rows[y], y + 1);
+            trees[y] = TreeMasks(rows[y], y + 1);
         }
 
         var squares = new List<(int Side, long Count)>();
-        for (var side = 1; side < Math.Min(width, trees.Length); side++)
+        long rotated = 0;
+        for (var span = 1; span < Math.Min(width, trees.Length); span++)
         {
-            long count = 0;
-            for (var top = 0; top + side < trees.Length; top++)
-            {
-                // Each set bit marks a column with trees in both rows. A second
-                // such column exactly 'side' places to the right completes a square.
-                var shared = trees[top] & trees[top + side];
-                count += (long)BigInteger.PopCount(shared & (shared >> side));
-            }
+            var aligned = CountSquares(trees, span, offset: 0);
+            if (aligned > 0)
+                squares.Add((span, aligned));
 
-            if (count > 0)
-                squares.Add((side, count));
+            // Every square has a unique grid-aligned bounding box. Move each
+            // corner clockwise along its edge, stopping before the corners repeat.
+            for (var offset = 1; offset < span; offset++)
+                rotated += CountSquares(trees, span, offset);
         }
 
-        return new Solution(squares);
+        return new Solution(squares, rotated);
     }
 
-    private static BigInteger TreeMask(string row, int rowNumber)
+    private static long CountSquares(ulong[][] trees, int span, int offset)
     {
-        var bits = new byte[(row.Length + 7) / 8];
-        for (var x = 0; x < row.Length; x++)
+        long count = 0;
+        for (var y = 0; y + span < trees.Length; y++)
         {
-            if (row[x] == '#')
-                bits[x / 8] |= (byte)(1 << (x % 8));
-            else if (row[x] != '.')
-                throw new InvalidDataException($"Invalid character at row {rowNumber}, column {x + 1}. Use only # and .");
-        }
+            var top = trees[y];
+            var right = trees[y + offset];
+            var bottom = trees[y + span];
+            var left = trees[y + span - offset];
 
-        return new BigInteger(bits, isUnsigned: true);
+            // Bit i tests the box starting at column x + i in all four masks.
+            for (var x = 0; x + span < top.Length; x += 64)
+            {
+                var matches = top[x + offset] & right[x + span] & bottom[x + span - offset] & left[x];
+                count += BitOperations.PopCount(matches);
+            }
+        }
+        return count;
+    }
+
+    private static ulong[] TreeMasks(string row, int rowNumber)
+    {
+        var invalid = row.AsSpan().IndexOfAnyExcept('#', '.');
+        if (invalid >= 0)
+            throw new InvalidDataException($"Invalid character at row {rowNumber}, column {invalid + 1}. Use only # and .");
+
+        // Store the next 64 cells at each column, with zeros past the right edge.
+        var masks = new ulong[row.Length];
+        ulong mask = 0;
+        for (var x = row.Length - 1; x >= 0; x--)
+        {
+            mask = (mask << 1) | (row[x] == '#' ? 1UL : 0UL);
+            masks[x] = mask;
+        }
+        return masks;
     }
 }
