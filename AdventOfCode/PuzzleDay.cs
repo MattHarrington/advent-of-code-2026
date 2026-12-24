@@ -9,7 +9,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
     [
         new(1, "ID Frequencies", Solved: true),
         new(2, "Fulminating Farmland", Solved: true),
-        new(3),
+        new(3, "Foggy Forest", Solved: true),
         new(4),
         new(5),
         new(6),

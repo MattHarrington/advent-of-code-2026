@@ -1,3 +1,149 @@
 @page "/day/03"
 
-<DayPlaceholder Number="3" />
+<SolverHeader Day="Day">
+    <p>A square counts when all four corners are trees and the sides follow the grid. Other trees can be anywhere, even inside the square or along its edges.</p>
+    <p>Pick two rows and mark the columns where both rows have a tree. If the rows are two steps apart, each pair of marked columns two steps apart makes a square with side length 2.</p>
+    <p>The solver repeats this for every pair of rows. Each square has just one top row and one left edge, so it counts once.</p>
+    <p><a class="back" href="https://adventofcode.com/2026/day/3" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
+</SolverHeader>
+
+<main class="forest">
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>How many grid-aligned squares have a tree at every corner?</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16" />
+                    </svg>
+                    Forest map
+                </h2>
+                <select aria-label="Choose an example or your own input" @bind="example" @bind:after="LoadExample">
+                    <option value="">Your input</option>
+                    <optgroup label="Examples">
+                        @foreach (var name in Examples.Keys)
+                        {
+                            <option value="@name">@name</option>
+                        }
+                    </optgroup>
+                </select>
+            </div>
+            <p class="input-hint" id="map-help">Paste equal-length rows. Use <code>#</code> for trees and <code>.</code> for ground.</p>
+            <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="map-help"
+                      aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
+                      wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+                      @bind="input" @bind:event="oninput" @bind:after="Edited"></textarea>
+            <div class="row stats">
+                @{ var treeCount = input.Count(c => c == '#'); }
+                <span>@treeCount.ToString("N0") @(treeCount == 1 ? "tree" : "trees")</span>
+                <button class="quiet" @onclick="Clear">Clear</button>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13 8a1.5 1.5 0 0 1 0 2.5l-13 8A1.5 1.5 0 0 1 5 20Z" />
+                </svg>
+                Run solver
+            </button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <ResultCard Part="1" Description="Total squares" Value="solution?.Part1">
+                @if (solution is { Part1: > 0 })
+                {
+                    var largestCount = solution.SquaresBySide.Max(group => group.Count);
+                    <div class="square-counts">
+                        <table aria-label="Squares by side length">
+                            <thead>
+                                <tr><th>Side length</th><th colspan="2">Squares</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var (side, count) in solution.SquaresBySide)
+                                {
+                                    <tr>
+                                        <th scope="row">@side</th>
+                                        <td class="bar-track" aria-hidden="true"><span style="width: calc(100% * @count / @largestCount)"></span></td>
+                                        <td>@count.ToString("N0")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="pending">No four trees form a grid-aligned square.</p>
+                }
+            </ResultCard>
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(3);
+    private static readonly Dictionary<string, string> Examples = new()
+    {
+        ["Outer corners"] = "#...#\n.....\n.....\n.....\n#...#",
+        ["Offset square"] = ".#..#\n.....\n.....\n.#..#\n.....",
+        ["Adjacent trees"] = ".....\n.....\n.##..\n.##..\n.....",
+        ["Mixed forest"] = "#.###\n.##.#\n##.##\n.#.#.\n.##.#",
+        ["Nested squares"] = "#..#\n.##.\n.##.\n#..#",
+        ["Shared corner"] = "#...#\n.....\n..#.#\n.....\n#.#.#",
+        ["Overlapping"] = "#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#",
+        ["Separate squares"] = ".##..\n.##.#\n.....\n#.##.\n..##.",
+        ["Nine trees"] = "#.#.#\n.....\n#.#.#\n.....\n#.#.#",
+        ["Full forest"] = "#####\n#####\n#####\n#####\n#####"
+    };
+
+    private ElementReference editor;
+    private string example = "Nine trees";
+    private string input = "";
+    private Solution? solution;
+    private string? error;
+
+    protected override void OnInitialized() => LoadExample();
+
+    private void LoadExample()
+    {
+        input = Examples.GetValueOrDefault(example, "");
+        error = null;
+        solution = input.Length == 0 ? null : Solver.Solve(input);
+    }
+
+    private void Edited()
+    {
+        example = "";
+        solution = null;
+        error = null;
+    }
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
+
+    private void Run()
+    {
+        try
+        {
+            solution = Solver.Solve(input);
+            error = null;
+        }
+        catch (InvalidDataException ex)
+        {
+            solution = null;
+            error = ex.Message;
+        }
+    }
+}

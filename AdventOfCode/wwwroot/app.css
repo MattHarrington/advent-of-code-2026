@@ -267,7 +267,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .pending { color: var(--muted); margin-block: auto; padding-top: 1rem; }
 
 .farmland h1 { font-size: clamp(2rem, 3.7vw, 3rem); }
-.farmland select {
+.input-panel select {
     max-width: 42%;
     padding: 8px 10px;
     color: #e1e8f4;
@@ -278,7 +278,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     cursor: pointer;
 }
 .input-hint { margin-top: 16px; line-height: 1.5; color: #bdcbe2; font-size: .9375rem; }
-.farmland textarea {
+.input-panel > textarea {
     flex: 1;
     width: 100%;
     min-height: 130px;
@@ -292,7 +292,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     overflow-wrap: anywhere;
     caret-color: var(--mint);
 }
-.farmland textarea::placeholder { letter-spacing: normal; color: #96a7c1; }
+.input-panel > textarea::placeholder { letter-spacing: normal; color: #96a7c1; }
 .waypoints, .route-preview {
     display: flex;
     justify-content: space-between;
@@ -329,6 +329,36 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .route-preview small { font: .875rem var(--mono); }
 .route-preview .waypoint { width: 28px; height: 28px; }
 .route-preview li:first-child .waypoint { color: #ff8187; background: none; border: 1px solid; }
+
+.forest .input-panel > .row { flex-wrap: wrap; }
+.forest select { max-width: 100%; }
+.forest code { color: var(--mint); font: bold 1.1em var(--mono); }
+.forest textarea {
+    margin-top: 16px;
+    min-height: 204px;
+    line-height: 1.4;
+    letter-spacing: calc(1.4em - 1ch);
+    overflow-wrap: normal;
+}
+.forest .answers { grid-template-rows: auto; align-self: start; }
+.forest output { padding-block: 24px; }
+.square-counts { border-top: 1px solid var(--border); max-height: 18rem; overflow: auto; }
+.square-counts table { width: 100%; border-spacing: 0; text-align: right; }
+.square-counts thead th {
+    position: sticky;
+    top: 0;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 500;
+    padding-block: 14px 8px;
+    white-space: nowrap;
+}
+.square-counts th:first-child { text-align: left; }
+.square-counts tbody { font: 1rem/2.25 var(--mono); }
+.bar-track { width: 100%; padding-inline: 12px 20px; }
+.bar-track span { display: block; min-width: 2px; height: 8px; border-radius: 4px; background: var(--mint); }
+
 #guide { width: min(90%, 450px); color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
 #guide::backdrop { background: #040916c4; }
