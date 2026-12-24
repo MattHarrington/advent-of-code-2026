@@ -4,7 +4,7 @@
     <p>Paste one integer per line or open a text file. Include at least three distinct IDs.</p>
     <p>The solver counts each ID and ranks them from most to least frequent. Ties keep the order in which IDs first appear.</p>
     <p>Part 1 multiplies the first three IDs. Part 2 multiplies the last three. The counts below each ID show how often it appears.</p>
-    <p>Reset restores the bundled Day 01 input. All calculations run in your browser.</p>
+    <p>Clear empties the editor. Reset restores the example. All calculations run in your browser.</p>
 </SolverHeader>
 
 <main>
@@ -33,9 +33,11 @@
                     <InputFile @key="editorVersion" OnChange="OpenFile" disabled="@readingFile" />
                 </label>
             </div>
+            <p class="input-hint" id="ids-help">Replace the example with your own IDs, one per line.</p>
             <div class="editor" @key="editorVersion">
                 <pre aria-hidden="true">@numbers</pre>
-                <textarea id="ids" aria-labelledby="input-title" aria-invalid="@(error == null ? "false" : "true")"
+                <textarea @ref="editor" id="ids" aria-labelledby="input-title" aria-describedby="ids-help"
+                          aria-invalid="@(error == null ? "false" : "true")"
                           placeholder="Enter one ID per line" spellcheck="false" wrap="off"
                           disabled="@readingFile" @bind="input" @bind:event="oninput" @bind:after="Edited"
                           onscroll="this.previousElementSibling.scrollTop = this.scrollTop"></textarea>
@@ -48,12 +50,15 @@
                         <span class="dot">·</span><span>@solution.UniqueIds.ToString("N0") unique IDs</span>
                     }
                 </div>
-                <button class="quiet" @onclick="Reset" disabled="@readingFile">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7" />
-                    </svg>
-                    Reset
-                </button>
+                <div class="actions">
+                    <button class="quiet" @onclick="Reset" disabled="@readingFile">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7" />
+                        </svg>
+                        Reset
+                    </button>
+                    <button class="quiet" @onclick="Clear" disabled="@readingFile">Clear</button>
+                </div>
             </div>
             @if (error != null)
             {
@@ -75,7 +80,8 @@
 
 @code {
     private static readonly PuzzleDay Day = PuzzleDay.Get(1);
-    private string original = "";
+    private const string Example = "3\n3\n5\n2\n7\n2\n3\n5\n11\n13";
+    private ElementReference editor;
     private string input = "";
     private string numbers = "1";
     private int editorLines = 1;
@@ -85,14 +91,16 @@
     private int lineCount;
     private bool readingFile;
 
-    protected override void OnInitialized()
-    {
-        using var reader = new StreamReader(typeof(Day01Page).Assembly.GetManifestResourceStream(typeof(Day01Page), "day01_input")!);
-        original = reader.ReadToEnd();
-        Reset();
-    }
+    protected override void OnInitialized() => Reset();
 
-    private void Reset() => Load(original);
+    private void Reset() => Load(Example);
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
 
     private void Load(string text)
     {

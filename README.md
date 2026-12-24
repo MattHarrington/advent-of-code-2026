@@ -12,13 +12,13 @@ dotnet run --project AdventOfCode
 
 Open the [calendar](http://localhost:5144/). In VS Code, the **Advent of Code 2026 (Blazor WebAssembly)** launch configuration builds and starts the app.
 
-[Day 01 · ID Frequencies](http://localhost:5144/day/01) solves `day01_input` when opened. Paste one integer per line and select **Run solver**, or use **Open file** to load a text file up to 5 MB. **Reset** restores the bundled list.
+[Day 01 · ID Frequencies](http://localhost:5144/day/01) opens with a ten-line example. Select **Clear**, paste one integer per line, and select **Run solver**. You can also use **Open file** to load a text file up to 5 MB. **Reset** restores the example.
 
 [Day 02 · Fulminating Farmland](http://localhost:5144/day/02) starts with `obbvb` from the [official puzzle](https://adventofcode.com/2026/day/2). Select **Clear**, paste a program using `r`, `o`, `y`, `g`, `b`, and `v`, then select **Run solver**. The first answer follows the original program. The second gives the maximum distance after rearrangement. Each preview shows the first five moves at most. The example picker also includes the [Part 2 examples](https://forum.elixirforum.com/t/advent-of-code-2026-day-2/77612).
 
 [Day 03 · Foggy Forest](http://localhost:5144/day/03) starts with the nine-tree example. Choose any of the 16 examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares by side length. Part 2 includes squares at every rotation. The nine trees form five grid-aligned squares and one diamond, giving six squares in total.
 
-Pasted and selected files stay in the browser. The app bundles `day01_input`, so anyone who can access a deployed copy can also read that input.
+Pasted input and selected files stay in your browser.
 
 ## Run tests
 
