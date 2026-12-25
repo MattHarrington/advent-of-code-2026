@@ -1,5 +1,7 @@
 # Advent of Code 2026
 
+Codex wrote all the code in this repository, including the Blazor app, puzzle solutions, and tests.
+
 One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
 
 ## Run locally
