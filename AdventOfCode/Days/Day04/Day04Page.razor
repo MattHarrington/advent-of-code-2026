@@ -1,9 +1,10 @@
 @page "/day/04"
 
 <SolverHeader Day="Day">
-    <p>The printer repeats a pattern of colors until it reaches the end of the barcode. The last repeat can stop partway through. Each barcode needs its own pattern.</p>
+    <p>The printer repeats a pattern of colors until it reaches the end of the barcode. The last repeat can stop partway through.</p>
+    <p>Part 1 finds a separate pattern for each line and adds up their lengths. Part 2 joins the original lines into one barcode and finds a single pattern that repeats across line breaks.</p>
     <p>Try one instruction, then two, and so on. With two instructions, all odd positions must agree on one color and all even positions on another. For <code>?rv</code>, the third position tells us the first must be violet. Repeating <code>vr</code> prints <code>vrv</code>.</p>
-    <p>The first pattern that fits all known colors is the shortest. If a position in the pattern has no known color, the preview uses red. Add the pattern lengths to get the answer.</p>
+    <p>The first pattern that fits all known colors is the shortest. If a position in the pattern has no known color, the preview uses red.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/4" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -12,7 +13,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>How few instructions can reprint all the barcodes?</p>
+            <p>How many instructions does the barcode printer need?</p>
         </div>
     </div>
 
@@ -25,9 +26,15 @@
                     </svg>
                     Barcodes
                 </h2>
-                <button class="quiet" @onclick="LoadExample">Load example</button>
+                <select aria-label="Choose an example or your own input" @bind="example" @bind:after="LoadExample">
+                    <option value="">Your input</option>
+                    @foreach (var name in Examples.Keys)
+                    {
+                        <option value="@name">@name</option>
+                    }
+                </select>
             </div>
-            <p class="input-hint" id="barcode-help">Paste one barcode per line. Use <code>r o y g b v</code> for colors and <code>?</code> for unreadable marks.</p>
+            <p class="input-hint" id="barcode-help">Paste the document with its line breaks. Use <code>r o y g b v</code> for colors and <code>?</code> for unreadable marks.</p>
             <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="barcode-help"
                       aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
                       wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
@@ -49,7 +56,7 @@
             </button>
         </section>
         <div class="answers" aria-live="polite">
-            <ResultCard Part="1" Description="Minimum instructions" Value="solution?.Part1">
+            <ResultCard Part="1" Description="Separate barcodes" Value="solution?.Part1">
                 @if (solution != null)
                 {
                     <table aria-label="Shortest printer patterns">
@@ -62,14 +69,7 @@
                                 <tr>
                                     <th scope="row" title="@barcode">@barcode</th>
                                     <td title="@instructions">
-                                        @foreach (var color in instructions.Take(8))
-                                        {
-                                            <span class="waypoint" data-color="@color">@color</span>
-                                        }
-                                        @if (instructions.Length > 8)
-                                        {
-                                            <span>…</span>
-                                        }
+                                        <PatternPreview Instructions="@instructions" Limit="8" />
                                     </td>
                                     <td>@instructions.Length</td>
                                 </tr>
@@ -82,6 +82,20 @@
                     }
                 }
             </ResultCard>
+            <ResultCard Part="2" Description="One barcode" Value="solution?.Part2">
+                @if (solution != null)
+                {
+                    <div class="combined-pattern">
+                        <div class="row">
+                            <span>Repeating pattern</span>
+                            <span>Barcode length @solution.Barcodes.Sum(row => row.Barcode.Length).ToString("N0")</span>
+                        </div>
+                        <div class="pattern">
+                            <PatternPreview Instructions="@solution.CombinedInstructions" Limit="16" />
+                        </div>
+                    </div>
+                }
+            </ResultCard>
         </div>
     </div>
 </main>
@@ -89,8 +103,14 @@
 @code {
     private static readonly PuzzleDay Day = PuzzleDay.Get(4);
     private const int PreviewLimit = 6;
-    private const string Example = "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???";
+    private static readonly Dictionary<string, string> Examples = new()
+    {
+        ["Part 1 example"] = "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???",
+        ["Part 2 example"] = "rro??\n?g\n?g???\n??r?????\n??g?\n??\nyy?v?o\n???v\nb?g??\n?y??v?or\n????r?o\n??\n?????\n?r??v?r"
+    };
+
     private ElementReference editor;
+    private string example = "Part 1 example";
     private string input = "";
     private Solution? solution;
     private string? error;
@@ -99,12 +119,14 @@
 
     private void LoadExample()
     {
-        input = Example;
-        Run();
+        input = Examples.GetValueOrDefault(example, "");
+        error = null;
+        solution = input.Length == 0 ? null : Solver.Solve(input);
     }
 
     private void Edited()
     {
+        example = "";
         solution = null;
         error = null;
     }

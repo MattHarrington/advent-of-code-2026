@@ -1,8 +1,9 @@
 namespace AdventOfCode.Days.Day04;
 
-public sealed record Solution(IReadOnlyList<(string Barcode, string Instructions)> Barcodes)
+public sealed record Solution(IReadOnlyList<(string Barcode, string Instructions)> Barcodes, string CombinedInstructions)
 {
     public long Part1 { get; } = Barcodes.Sum(row => (long)row.Instructions.Length);
+    public long Part2 => CombinedInstructions.Length;
 }
 
 public static class Solver
@@ -28,11 +29,21 @@ public static class Solver
         if (barcodes.Count == 0)
             throw new InvalidDataException("Enter at least one barcode.");
 
-        return new Solution(barcodes);
+        // Keep the original unknowns. A color chosen for one line can conflict
+        // with a known color when the printer runs across line breaks.
+        var combinedInstructions = barcodes.Count == 1
+            ? barcodes[0].Instructions
+            : ShortestInstructions(string.Concat(barcodes.Select(row => row.Barcode)));
+        return new Solution(barcodes, combinedInstructions);
     }
 
-    private static string ShortestInstructions(string barcode)
+    private static string ShortestInstructions(ReadOnlySpan<char> barcode)
     {
+        // Any pattern can keep printing past the last known color.
+        barcode = barcode.TrimEnd('?');
+        if (barcode.IsEmpty)
+            return "r";
+
         // The full length always works, even if the printer never repeats.
         var instructions = new char[barcode.Length];
         var length = 1;
@@ -42,8 +53,13 @@ public static class Solver
         return new string(instructions, 0, length);
     }
 
-    private static bool TryFill(string barcode, Span<char> instructions)
+    private static bool TryFill(ReadOnlySpan<char> barcode, Span<char> instructions)
     {
+        // Check the last color against its previous repeat before scanning a long prefix.
+        var previous = barcode.Length - 1 - instructions.Length;
+        if (previous >= 0 && barcode[previous] != '?' && barcode[previous] != barcode[^1])
+            return false;
+
         // One instruction supplies every position a whole number of repeats apart.
         for (var slot = 0; slot < instructions.Length; slot++)
         {

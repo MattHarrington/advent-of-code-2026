@@ -1,0 +1,13 @@
+@foreach (var color in Instructions.Take(Limit))
+{
+    <span class="waypoint" data-color="@color">@color</span>
+}
+@if (Instructions.Length > Limit)
+{
+    <span aria-label="More colors">…</span>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Instructions { get; set; } = "";
+    [Parameter, EditorRequired] public int Limit { get; set; }
+}

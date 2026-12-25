@@ -330,8 +330,8 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .route-preview .waypoint { width: 28px; height: 28px; }
 .route-preview li:first-child .waypoint { color: #ff8187; background: none; border: 1px solid; }
 
-.forest .input-panel > .row { flex-wrap: wrap; }
-.forest select { max-width: 100%; }
+.forest .input-panel > .row, .pier .input-panel > .row { flex-wrap: wrap; }
+.forest select, .pier select { max-width: 100%; }
 .forest code, .pier code { color: var(--mint); font: bold 1.1em var(--mono); }
 .forest textarea {
     margin-top: 16px;
@@ -340,7 +340,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     letter-spacing: calc(1.4em - 1ch);
     overflow-wrap: normal;
 }
-.forest .answers { grid-template-rows: auto auto; align-self: start; }
+.forest .answers, .pier .answers { grid-template-rows: auto auto; align-self: start; }
 .forest .factors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .forest .factor + .factor::before { content: "+"; }
 .square-counts { border-top: 1px solid var(--border); max-height: 18rem; overflow: auto; }
@@ -361,7 +361,6 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .bar-track span { display: block; min-width: 2px; height: 8px; border-radius: 4px; background: var(--mint); }
 
 .pier textarea { margin-top: 16px; min-height: 204px; }
-.pier .answers { grid-template-rows: auto; align-self: start; }
 .pier table {
     table-layout: fixed;
     width: 100%;
@@ -369,7 +368,12 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     border-spacing: 0;
     text-align: left;
 }
-.pier thead th { color: var(--muted); font-size: .875rem; font-weight: 500; padding: 14px 0 8px; }
+.pier thead th, .combined-pattern .row {
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 500;
+    padding: 14px 0 8px;
+}
 .pier tr > :last-child { width: 3.5rem; text-align: right; }
 .pier tbody th, .pier td {
     font: .9375rem/2.5 var(--mono);
@@ -385,6 +389,9 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     border-radius: 3px;
     font-size: .875rem;
 }
+.combined-pattern { border-top: 1px solid var(--border); }
+.combined-pattern .row { flex-wrap: wrap; }
+.combined-pattern .pattern { display: flex; align-items: center; }
 
 #guide { width: min(90%, 450px); color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
