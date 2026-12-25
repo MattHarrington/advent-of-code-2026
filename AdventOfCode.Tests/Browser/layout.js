@@ -11,7 +11,7 @@ width => {
         issues.push(`Expected ${width}px, layout ${root.clientWidth}px, content ${root.scrollWidth}px`);
 
     const controls = document.querySelectorAll(":is(header, main) :is(a, button, select, textarea, .file-button)");
-    const content = document.querySelectorAll("h1, main h2, main p, .progress, .tile-label, output, .factor, .waypoint, th, td");
+    const content = document.querySelectorAll("h1, main h2, main p, .progress, .tile-label, output, .factor, .waypoint, th, td, .display-summary, .display-groups dt, .display-groups dd span");
     for (const element of [...controls, ...content]) {
         const box = bounds(element);
         if (!box.width || !box.height || box.left < -1 || box.right > width + 1)
@@ -51,7 +51,7 @@ width => {
     }
     checkOverlap(controls);
     checkOverlap(document.querySelectorAll(".panel"));
-    for (const row of document.querySelectorAll(".bar, main .row, .route-preview, .factors"))
+    for (const row of document.querySelectorAll(".bar, main .row, .route-preview, .factors, .display-groups, .display-groups dd"))
         checkOverlap(row.children);
 
     const tiles = [...document.querySelectorAll(".tile")];

@@ -392,6 +392,28 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .combined-pattern .row { flex-wrap: wrap; }
 .combined-pattern .pattern { display: flex; align-items: center; }
 
+.factory textarea { margin-top: 16px; }
+.factory .answers { grid-template-rows: auto; align-self: start; }
+.display-summary { padding-top: 16px; border-top: 1px solid var(--border); font-weight: 600; }
+.display-groups {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    margin: 16px 0 0;
+    color: var(--muted);
+}
+.display-groups dt, .display-groups small { font-size: .875rem; line-height: 1.75rem; }
+.display-groups dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.display-groups span {
+    max-width: 100%;
+    padding: 0 .5rem;
+    border-radius: 5px;
+    background: #1c2a40;
+    color: #e1e8f4;
+    font: .9375rem/1.75rem var(--mono);
+    overflow-wrap: anywhere;
+}
+
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
 #guide::backdrop { background: #040916c4; }

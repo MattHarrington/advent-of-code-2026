@@ -18,7 +18,7 @@
             </button>
         }
     </div>
-    @if (Value is long answer)
+    @if (Value is { } answer)
     {
         <output @key="answer" class="@(answer.ToString().Length > 14 ? "long" : null)">@answer</output>
         @ChildContent
@@ -32,7 +32,7 @@
 @code {
     [Parameter] public int Part { get; set; }
     [Parameter] public string Description { get; set; } = "";
-    [Parameter] public long? Value { get; set; }
+    [Parameter] public System.Numerics.BigInteger? Value { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string copyLabel = "Copy";

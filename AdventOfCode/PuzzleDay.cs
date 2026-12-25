@@ -11,7 +11,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
         new(2, "Fulminating Farmland", Solved: true),
         new(3, "Foggy Forest", Solved: true),
         new(4, "Perilous Pier", Solved: true),
-        new(5),
+        new(5, "Rhythmic Factory"),
         new(6),
         new(7),
         new(8),

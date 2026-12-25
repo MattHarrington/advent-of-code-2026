@@ -1,3 +1,128 @@
 @page "/day/05"
 
-<DayPlaceholder Number="5" />
+<SolverHeader Day="Day">
+    <p>The microwave starts at zero. Each button changes the number on the display. You can use the same button more than once.</p>
+    <p><code>[9]</code> adds a digit on the right. <code>[*9]</code> multiplies by nine and <code>[/2]</code> halves the value, rounding down. <code>[1-&gt;9]</code> turns every 1 into a 9.</p>
+    <p><code>[oct]</code> shows the number in base eight. <code>[bksp]</code> removes the last digit. For example, pressing <code>[9] [oct] [bksp]</code> takes the display from 0 to 9 to 11 to 1.</p>
+    <p>Try every button on each new value, for up to three presses. Each row shows the values reached for the first time at that step. The answer adds each distinct value once.</p>
+    <p><a class="back" href="https://adventofcode.com/2026/day/5" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
+</SolverHeader>
+
+<main class="factory">
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>What can the microwave display in three presses or fewer?</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                        <path d="M16 5v14M19 9h.01M19 12h.01M19 15h.01M6 15h6" />
+                    </svg>
+                    Buttons
+                </h2>
+                <button class="quiet" @onclick="LoadExample">Load example</button>
+            </div>
+            <p class="input-hint" id="button-help">Paste the button labels with their brackets. Spaces and line breaks between buttons are optional.</p>
+            <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="button-help"
+                      aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
+                      spellcheck="false" autocapitalize="off" autocomplete="off"
+                      @bind="input" @bind:event="oninput" @bind:after="Edited"></textarea>
+            <div class="row stats">
+                @{ var count = input.Count(c => c == '['); }
+                <span>@count.ToString("N0") @(count == 1 ? "button" : "buttons")</span>
+                <button class="quiet" @onclick="Clear">Clear</button>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13 8a1.5 1.5 0 0 1 0 2.5l-13 8A1.5 1.5 0 0 1 5 20Z" />
+                </svg>
+                Run solver
+            </button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <ResultCard Part="1" Description="Sum of distinct values" Value="solution?.Part1">
+                @if (solution != null)
+                {
+                    <div class="display-summary">@solution.Count.ToString("N0") distinct @(solution.Count == 1 ? "value" : "values")</div>
+                    <dl class="display-groups">
+                        @for (var presses = 0; presses < solution.ValuesByPress.Count; presses++)
+                        {
+                            var values = solution.ValuesByPress[presses];
+                            <dt>@presses @(presses == 1 ? "press" : "presses")</dt>
+                            <dd>
+                                @foreach (var value in values.Take(PreviewLimit))
+                                {
+                                    <span>@value</span>
+                                }
+                                @if (values.Count == 0)
+                                {
+                                    <small>No new values</small>
+                                }
+                                else if (values.Count > PreviewLimit)
+                                {
+                                    <small>+@((values.Count - PreviewLimit).ToString("N0")) more</small>
+                                }
+                            </dd>
+                        }
+                    </dl>
+                }
+            </ResultCard>
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(5);
+    private const string Example = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+    private const int PreviewLimit = 16;
+    private ElementReference editor;
+    private string input = "";
+    private Solution? solution;
+    private string? error;
+
+    protected override void OnInitialized() => LoadExample();
+
+    private void LoadExample()
+    {
+        input = Example;
+        Run();
+    }
+
+    private void Edited()
+    {
+        solution = null;
+        error = null;
+    }
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
+
+    private void Run()
+    {
+        try
+        {
+            solution = Solver.Solve(input);
+            error = null;
+        }
+        catch (InvalidDataException ex)
+        {
+            solution = null;
+            error = ex.Message;
+        }
+    }
+}

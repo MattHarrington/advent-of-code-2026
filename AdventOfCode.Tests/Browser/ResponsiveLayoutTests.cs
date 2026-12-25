@@ -27,28 +27,20 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
 
     [Theory]
     [MemberData(nameof(Pages))]
-    public async Task PageFitsAndControlsAreReachable(string route, int width, int height)
-    {
-        await using var context = await browser.NewContextAsync(width, height);
-        var page = await context.NewPageAsync();
-        page.SetDefaultTimeout(5000);
-        var day = PuzzleDay.All.SingleOrDefault(day => day.Url == route);
-        var title = day?.Title ?? day?.Label ?? (route == "/" ? "Puzzle calendar" : "Page not found");
-        var name = route == "/" ? "calendar" : route.TrimStart('/').Replace('/', '-');
-        var artifact = Path.Combine(AppContext.BaseDirectory, "TestResults", $"{name}-{width}x{height}");
-        try
+    public Task PageFitsAndControlsAreReachable(string route, int width, int height) =>
+        CheckPageAsync(route, width, height, async (page, artifact) =>
         {
-            await page.GotoAsync(route);
+            var day = PuzzleDay.All.SingleOrDefault(day => day.Url == route);
+            var title = day?.Title ?? day?.Label ?? (route == "/" ? "Puzzle calendar" : "Page not found");
             await Expect(page.Locator("main h1")).ToHaveTextAsync(title, new() { Timeout = 15000 });
             await Expect(page.Locator("#blazor-error-ui")).ToBeHiddenAsync();
 
             if (route == "/")
                 await Expect(page.Locator(".calendar .tile")).ToHaveCountAsync(12);
-            if (day?.Solved == true)
-                await Expect(page.Locator("output")).ToHaveCountAsync(2);
+            if (day?.Title != null)
+                await Expect(page.Locator("output")).ToHaveCountAsync(day.Solved ? 2 : 1);
 
-            var issues = await page.EvaluateAsync<string[]>(LayoutChecks, width);
-            Assert.True(issues.Length == 0, string.Join(Environment.NewLine, issues));
+            await CheckLayoutAsync(page, width);
 
             // Trial clicks scroll each target into view and check that it receives input
             // without following links, opening file dialogs or writing to the clipboard.
@@ -56,8 +48,45 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             foreach (var control in await controls.AllAsync())
                 await control.ClickAsync(new() { Trial = true, Timeout = 3000 });
 
-            if (day?.Solved == true)
+            if (day?.Title != null)
                 await CheckSolverAsync(page, artifact);
+        });
+
+    [Theory]
+    [InlineData(320, 568)]
+    [InlineData(390, 844)]
+    [InlineData(430, 932)]
+    public Task Day05ShowsLongValuesAndValidationOnPhones(int width, int height) =>
+        CheckPageAsync("/day/05", width, height, async (page, _) =>
+        {
+            await Expect(page.Locator("output")).ToHaveTextAsync("4268", new() { Timeout = 15000 });
+            await Expect(page.Locator(".display-groups span")).ToHaveCountAsync(22);
+
+            var editor = page.Locator("textarea");
+            var run = page.GetByRole(AriaRole.Button, new() { Name = "Run solver" });
+            await editor.FillAsync("[invalid]");
+            await run.TapAsync();
+            await Expect(page.Locator(".error")).ToBeVisibleAsync();
+            await CheckLayoutAsync(page, width);
+
+            await editor.FillAsync("[1234567890]");
+            await run.TapAsync();
+            await Expect(page.Locator("output")).ToHaveTextAsync("123456789024691357803703703670");
+            await Expect(page.Locator(".display-groups dd").Last).ToHaveTextAsync("123456789012345678901234567890");
+            await CheckLayoutAsync(page, width);
+        }, "-input");
+
+    private async Task CheckPageAsync(string route, int width, int height, Func<IPage, string, Task> check, string suffix = "")
+    {
+        await using var context = await browser.NewContextAsync(width, height);
+        var page = await context.NewPageAsync();
+        page.SetDefaultTimeout(5000);
+        var name = route == "/" ? "calendar" : route.TrimStart('/').Replace('/', '-');
+        var artifact = Path.Combine(AppContext.BaseDirectory, "TestResults", $"{name}-{width}x{height}{suffix}");
+        try
+        {
+            await page.GotoAsync(route);
+            await check(page, artifact);
         }
         catch
         {
@@ -65,6 +94,12 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             output.WriteLine($"Failure screenshot: {artifact}.png");
             throw;
         }
+    }
+
+    private static async Task CheckLayoutAsync(IPage page, int width)
+    {
+        var issues = await page.EvaluateAsync<string[]>(LayoutChecks, width);
+        Assert.True(issues.Length == 0, string.Join(Environment.NewLine, issues));
     }
 
     private static async Task CheckSolverAsync(IPage page, string artifact)
@@ -104,6 +139,8 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
     {
         // Use the same scroll position so a shadow on the viewport edge isn't cropped.
         await cards.EvaluateAsync("element => element.scrollIntoView({ block: 'start' })");
-        return await cards.ScreenshotAsync();
+        // Give the cards their own layer so the rounded borders are rasterized
+        // consistently regardless of which parts of the page were repainted.
+        return await cards.ScreenshotAsync(new() { Style = ".answers { will-change: transform; }" });
     }
 }

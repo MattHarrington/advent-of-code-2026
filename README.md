@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), and placeholders for Days 05–12.
+One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05 (Part 1)](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
 
 ## Run locally
 
@@ -19,6 +19,8 @@ Open the [calendar](http://localhost:5144/). In VS Code, the **Advent of Code 20
 [Day 03 · Foggy Forest](http://localhost:5144/day/03) starts with the nine-tree example. Choose any of the 16 examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares by side length. Part 2 includes squares at every rotation. The nine trees form five grid-aligned squares and one diamond, giving six squares in total.
 
 [Day 04 · Perilous Pier](http://localhost:5144/day/04) opens with the [Part 1 example](https://adventofcode.com/2026/day/4). Choose either example or select **Clear**, paste the document with its line breaks, and select **Run solver**. Part 1 adds the shortest pattern lengths for all lines. Part 2 joins the original lines, keeping each `?` unknown, and finds one repeating pattern. The Part 2 example needs 16 instructions to print 70 colors.
+
+[Day 05 · Rhythmic Factory](http://localhost:5144/day/05) starts with the [Part 1 example](https://adventofcode.com/2026/day/5). Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. The microwave starts at zero. The example reaches 22 distinct values in at most three presses, with a sum of 4268. The preview groups values by the fewest presses needed and shows up to 16 per group. The sum includes every distinct value.
 
 Pasted input and selected files stay in your browser.
 
@@ -45,13 +47,13 @@ The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app 
 
 Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net10.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
 
-Days 01–04 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day03`.
+Days 01–05 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day05`.
 
 ## Implement another day
 
 1. Replace the placeholder in `AdventOfCode/Days/DayNN/DayNNPage.razor`. Keep its `@page` route and add the solver alongside the page.
 2. Replace the inherited placeholder tests in `AdventOfCode.Tests/Days/DayNN` with tests for the puzzle logic and page.
-3. Update the title and solved flag in [PuzzleDay.cs](AdventOfCode/PuzzleDay.cs). The calendar and progress count use this list.
+3. Set the title in [PuzzleDay.cs](AdventOfCode/PuzzleDay.cs) when Part 1 is ready. Mark the day solved when both parts are available. The calendar and browser tests use this list.
 
 ## Publish
 
