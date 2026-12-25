@@ -24,14 +24,28 @@ Pasted input and selected files stay in your browser.
 
 ## Run tests
 
-The [xUnit test project](AdventOfCode.Tests) mirrors the application’s day folders. Run all tests or filter by day from the repository root.
+The [xUnit test project](AdventOfCode.Tests) includes solver, bUnit component and Playwright browser tests. From the repository root, build the project and install Playwright’s headless Chromium once per machine. Repeat the install after upgrading Microsoft.Playwright.
+
+```sh
+dotnet build AdventOfCode.Tests
+pwsh AdventOfCode.Tests/bin/Debug/net10.0/playwright.ps1 install chromium --only-shell
+```
+
+On Linux hosts that need system libraries, add `--with-deps` to the install command. See [Playwright browser installation](https://playwright.dev/dotnet/docs/browsers).
+
+Run the full suite, only browser tests, or only the tests that do not need a browser.
 
 ```sh
 dotnet test
-dotnet test --filter FullyQualifiedName~Days.Day03
+dotnet test --filter "Category=Browser"
+dotnet test --filter "Category!=Browser"
 ```
 
-Days 01–04 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation.
+The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app on a temporary loopback port and shut it down after the run. They check the calendar, all 12 days and the 404 page at 320 × 568, 390 × 844, 430 × 932, 768 × 1024 and 1440 × 900. They check for horizontal scrolling, overlapping controls, clipping and unreachable buttons. On solver pages they also open the guide, clear and rerun the example, and compare screenshots of the answer cards before and after that interaction. The comparison uses the same browser session so it does not require stored reference images.
+
+Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net10.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
+
+Days 01–04 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day03`.
 
 ## Implement another day
 

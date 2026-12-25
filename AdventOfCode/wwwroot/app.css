@@ -267,8 +267,9 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .pending { color: var(--muted); margin-block: auto; padding-top: 1rem; }
 
 .farmland h1 { font-size: clamp(2rem, 3.7vw, 3rem); }
+.input-panel > .row:has(select) { flex-wrap: wrap; }
 .input-panel select {
-    max-width: 42%;
+    max-width: 100%;
     padding: 8px 10px;
     color: #e1e8f4;
     background: #1c2a40;
@@ -330,8 +331,6 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .route-preview .waypoint { width: 28px; height: 28px; }
 .route-preview li:first-child .waypoint { color: #ff8187; background: none; border: 1px solid; }
 
-.forest .input-panel > .row, .pier .input-panel > .row { flex-wrap: wrap; }
-.forest select, .pier select { max-width: 100%; }
 .forest code, .pier code { color: var(--mint); font: bold 1.1em var(--mono); }
 .forest textarea {
     margin-top: 16px;
@@ -393,7 +392,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .combined-pattern .row { flex-wrap: wrap; }
 .combined-pattern .pattern { display: flex; align-items: center; }
 
-#guide { width: min(90%, 450px); color: inherit; }
+#guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
 #guide::backdrop { background: #040916c4; }
 .loading { display: grid; place-content: center; justify-items: center; height: 100vh; gap: 1rem; }
