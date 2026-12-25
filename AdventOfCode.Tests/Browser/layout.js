@@ -11,7 +11,7 @@ width => {
         issues.push(`Expected ${width}px, layout ${root.clientWidth}px, content ${root.scrollWidth}px`);
 
     const controls = document.querySelectorAll(":is(header, main) :is(a, button, select, textarea, .file-button)");
-    const content = document.querySelectorAll("h1, main h2, main p, .progress, .tile-label, output, .factor, .waypoint, th, td, .display-summary, .display-groups dt, .display-groups dd span");
+    const content = document.querySelectorAll("h1, main h2, main p, .progress, .tile-label, output, .factor, .waypoint, th, td, .display-summary, meter, .display-groups dt, .display-groups dd span");
     for (const element of [...controls, ...content]) {
         const box = bounds(element);
         if (!box.width || !box.height || box.left < -1 || box.right > width + 1)

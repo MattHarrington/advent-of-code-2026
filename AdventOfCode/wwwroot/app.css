@@ -393,7 +393,11 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .combined-pattern .pattern { display: flex; align-items: center; }
 
 .factory textarea { margin-top: 16px; }
-.factory .answers { grid-template-rows: auto; align-self: start; }
+.factory .answers { grid-template-rows: auto auto; align-self: start; }
+.factory meter { width: 100%; margin-top: 8px; }
+.factory meter::-webkit-meter-bar { background: #1c2a40; border: none; }
+.factory meter::-webkit-meter-optimum-value { background: var(--mint); }
+.factory meter::-moz-meter-bar { background: var(--mint); }
 .display-summary { padding-top: 16px; border-top: 1px solid var(--border); font-weight: 600; }
 .display-groups {
     display: grid;

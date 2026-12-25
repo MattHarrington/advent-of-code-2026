@@ -4,7 +4,8 @@
     <p>The microwave starts at zero. Each button changes the number on the display. You can use the same button more than once.</p>
     <p><code>[9]</code> adds a digit on the right. <code>[*9]</code> multiplies by nine and <code>[/2]</code> halves the value, rounding down. <code>[1-&gt;9]</code> turns every 1 into a 9.</p>
     <p><code>[oct]</code> shows the number in base eight. <code>[bksp]</code> removes the last digit. For example, pressing <code>[9] [oct] [bksp]</code> takes the display from 0 to 9 to 11 to 1.</p>
-    <p>Try every button on each new value, for up to three presses. Each row shows the values reached for the first time at that step. The answer adds each distinct value once.</p>
+    <p>Part 1 allows up to three presses with no digit limit. Each row shows the values reached for the first time at that step.</p>
+    <p>Part 2 allows unlimited presses. A result above 9999 leaves the display unchanged. Try every button on each new value until no new values appear. Both answers count each value once.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/5" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -13,7 +14,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>What can the microwave display in three presses or fewer?</p>
+            <p>What’s the sum of the numbers the microwave can display?</p>
         </div>
     </div>
 
@@ -51,7 +52,7 @@
             </button>
         </section>
         <div class="answers" aria-live="polite">
-            <ResultCard Part="1" Description="Sum of distinct values" Value="solution?.Part1">
+            <ResultCard Part="1" Description="Up to three presses" Value="solution?.Part1">
                 @if (solution != null)
                 {
                     <div class="display-summary">@solution.Count.ToString("N0") distinct @(solution.Count == 1 ? "value" : "values")</div>
@@ -76,6 +77,15 @@
                             </dd>
                         }
                     </dl>
+                }
+            </ResultCard>
+            <ResultCard Part="2" Description="Four-digit limit" Value="solution?.Part2">
+                @if (solution != null)
+                {
+                    <label class="display-summary" for="reachable">
+                        @solution.Part2Values.Count.ToString("N0") of @Solver.DisplayValueCount.ToString("N0") values reachable
+                    </label>
+                    <meter id="reachable" min="0" max="@Solver.DisplayValueCount" value="@solution.Part2Values.Count"></meter>
                 }
             </ResultCard>
         </div>

@@ -17,6 +17,47 @@ public class SolverTests
         Assert.Equal([4, 11, 81, 99], solution.ValuesByPress[2]);
         Assert.Equal([1, 2, 5, 8, 13, 36, 40, 49, 89, 119, 121, 143, 729, 819, 891, 999],
             solution.ValuesByPress[3]);
+        Assert.Equal(35_332_647, solution.Part2);
+        Assert.Equal(8_040, solution.Part2Values.Count);
+    }
+
+    [Fact]
+    public void FourDigitLimitAppliesToEveryPressOnlyInPartTwo()
+    {
+        var solution = Solver.Solve("[4096] [*2]");
+
+        Assert.Contains((BigInteger)16384, solution.ValuesByPress[3]);
+        Assert.Equal([0, 4096, 8192], solution.Part2Values.Order());
+        Assert.Equal(12_288, solution.Part2);
+    }
+
+    [Fact]
+    public void CannotBackspaceAnOversizedIntermediateValue()
+    {
+        var solution = Solver.Solve("[10000] [bksp]");
+
+        Assert.Contains((BigInteger)1000, solution.ValuesByPress[2]);
+        Assert.Equal(0, Assert.Single(solution.Part2Values));
+    }
+
+    [Fact]
+    public void FollowsCyclesBeyondThreePressesWithoutCountingRepeats()
+    {
+        var solution = Solver.Solve("[0->1] [1->2] [2->3] [3->4] [4->5] [5->0]");
+
+        Assert.Equal(6, solution.Part1);
+        Assert.Equal(15, solution.Part2);
+        Assert.Equal([0, 1, 2, 3, 4, 5], solution.Part2Values.Order());
+    }
+
+    [Fact]
+    public void DigitButtonsCanReachTheEntireDisplayRange()
+    {
+        var solution = Solver.Solve("[0][1][2][3][4][5][6][7][8][9]");
+
+        Assert.Equal(10_000, solution.Part2Values.Count);
+        Assert.Contains(9999, solution.Part2Values);
+        Assert.Equal(49_995_000, solution.Part2);
     }
 
     [Theory]
@@ -62,6 +103,7 @@ public class SolverTests
 
         Assert.Equal(BigInteger.Parse("123456789012345678901234567890"), Assert.Single(solution.ValuesByPress[3]));
         Assert.Equal(BigInteger.Parse("123456789024691357803703703670"), solution.Part1);
+        Assert.Equal(0, solution.Part2);
     }
 
     [Theory]

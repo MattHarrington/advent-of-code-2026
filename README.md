@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05 (Part 1)](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
+One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Open the [calendar](http://localhost:5144/). In VS Code, the **Advent of Code 20
 
 [Day 04 · Perilous Pier](http://localhost:5144/day/04) opens with the [Part 1 example](https://adventofcode.com/2026/day/4). Choose either example or select **Clear**, paste the document with its line breaks, and select **Run solver**. Part 1 adds the shortest pattern lengths for all lines. Part 2 joins the original lines, keeping each `?` unknown, and finds one repeating pattern. The Part 2 example needs 16 instructions to print 70 colors.
 
-[Day 05 · Rhythmic Factory](http://localhost:5144/day/05) starts with the [Part 1 example](https://adventofcode.com/2026/day/5). Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. The microwave starts at zero. The example reaches 22 distinct values in at most three presses, with a sum of 4268. The preview groups values by the fewest presses needed and shows up to 16 per group. The sum includes every distinct value.
+[Day 05 · Rhythmic Factory](http://localhost:5144/day/05) starts with the [example buttons](https://adventofcode.com/2026/day/5). Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. Part 1 allows up to three presses and shows up to 16 values per group. Part 2 allows unlimited presses but ignores any press that would exceed 9999. Both answers sum all distinct values reachable from zero. The example gives 4268 for Part 1 and 35332647 for Part 2.
 
 Pasted input and selected files stay in your browser.
 

@@ -59,8 +59,9 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
     public Task Day05ShowsLongValuesAndValidationOnPhones(int width, int height) =>
         CheckPageAsync("/day/05", width, height, async (page, _) =>
         {
-            await Expect(page.Locator("output")).ToHaveTextAsync("4268", new() { Timeout = 15000 });
+            await Expect(page.Locator("output")).ToHaveTextAsync(["4268", "35332647"], new() { Timeout = 15000 });
             await Expect(page.Locator(".display-groups span")).ToHaveCountAsync(22);
+            await Expect(page.GetByRole(AriaRole.Meter)).ToHaveAttributeAsync("value", "8040");
 
             var editor = page.Locator("textarea");
             var run = page.GetByRole(AriaRole.Button, new() { Name = "Run solver" });
@@ -71,7 +72,8 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
 
             await editor.FillAsync("[1234567890]");
             await run.TapAsync();
-            await Expect(page.Locator("output")).ToHaveTextAsync("123456789024691357803703703670");
+            await Expect(page.Locator("output")).ToHaveTextAsync(["123456789024691357803703703670", "0"]);
+            await Expect(page.GetByRole(AriaRole.Meter)).ToHaveAttributeAsync("value", "1");
             await Expect(page.Locator(".display-groups dd").Last).ToHaveTextAsync("123456789012345678901234567890");
             await CheckLayoutAsync(page, width);
         }, "-input");

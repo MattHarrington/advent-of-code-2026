@@ -3,20 +3,27 @@ using System.Text.RegularExpressions;
 
 namespace AdventOfCode.Days.Day05;
 
-public sealed record Solution(IReadOnlyList<IReadOnlyList<BigInteger>> ValuesByPress)
+public sealed record Solution(IReadOnlyList<IReadOnlyList<BigInteger>> ValuesByPress, IReadOnlySet<int> Part2Values)
 {
     public int Count { get; } = ValuesByPress.Sum(group => group.Count);
     public BigInteger Part1 { get; } = ValuesByPress.SelectMany(group => group)
         .Aggregate(BigInteger.Zero, (sum, value) => sum + value);
+    public int Part2 { get; } = Part2Values.Sum();
 }
 
 public static class Solver
 {
+    public const int DisplayValueCount = 10_000;
     private static readonly Regex Button = new(@"\G\[(oct|bksp|[*/]?[0-9]+|[0-9]+->[0-9]+)\]");
 
     public static Solution Solve(string input)
     {
         var buttons = ReadButtons(input);
+        return new Solution(WithinThreePresses(buttons), WithFourDigitLimit(buttons));
+    }
+
+    private static List<IReadOnlyList<BigInteger>> WithinThreePresses(List<Func<BigInteger, BigInteger>> buttons)
+    {
         var seen = new HashSet<BigInteger> { 0 };
         List<IReadOnlyList<BigInteger>> groups = [[0]];
 
@@ -39,7 +46,28 @@ public static class Solver
             groups.Add(next);
         }
 
-        return new Solution(groups);
+        return groups;
+    }
+
+    private static HashSet<int> WithFourDigitLimit(List<Func<BigInteger, BigInteger>> buttons)
+    {
+        var seen = new HashSet<int> { 0 };
+        var pending = new Queue<int>(seen);
+        while (pending.TryDequeue(out var value))
+        {
+            foreach (var press in buttons)
+            {
+                var result = press(value);
+                // An oversized result leaves the display on the value already being explored.
+                if (result >= DisplayValueCount)
+                    continue;
+
+                var next = (int)result;
+                if (seen.Add(next))
+                    pending.Enqueue(next);
+            }
+        }
+        return seen;
     }
 
     private static List<Func<BigInteger, BigInteger>> ReadButtons(string input)
