@@ -1,3 +1,132 @@
 @page "/day/04"
 
-<DayPlaceholder Number="4" />
+<SolverHeader Day="Day">
+    <p>The printer repeats a pattern of colors until it reaches the end of the barcode. The last repeat can stop partway through. Each barcode needs its own pattern.</p>
+    <p>Try one instruction, then two, and so on. With two instructions, all odd positions must agree on one color and all even positions on another. For <code>?rv</code>, the third position tells us the first must be violet. Repeating <code>vr</code> prints <code>vrv</code>.</p>
+    <p>The first pattern that fits all known colors is the shortest. If a position in the pattern has no known color, the preview uses red. Add the pattern lengths to get the answer.</p>
+    <p><a class="back" href="https://adventofcode.com/2026/day/4" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
+</SolverHeader>
+
+<main class="pier">
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>How few instructions can reprint all the barcodes?</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 5v14M7 5v14M10 5v14M15 5v14M17 5v14M21 5v14" />
+                    </svg>
+                    Barcodes
+                </h2>
+                <button class="quiet" @onclick="LoadExample">Load example</button>
+            </div>
+            <p class="input-hint" id="barcode-help">Paste one barcode per line. Use <code>r o y g b v</code> for colors and <code>?</code> for unreadable marks.</p>
+            <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="barcode-help"
+                      aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
+                      wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+                      @bind="input" @bind:event="oninput" @bind:after="Edited"></textarea>
+            <div class="row stats">
+                @{ var unknown = input.Count(c => c == '?'); }
+                <span>@unknown.ToString("N0") unknown @(unknown == 1 ? "color" : "colors")</span>
+                <button class="quiet" @onclick="Clear">Clear</button>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M5 4a1.5 1.5 0 0 1 2.3-1.25l13 8a1.5 1.5 0 0 1 0 2.5l-13 8A1.5 1.5 0 0 1 5 20Z" />
+                </svg>
+                Run solver
+            </button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <ResultCard Part="1" Description="Minimum instructions" Value="solution?.Part1">
+                @if (solution != null)
+                {
+                    <table aria-label="Shortest printer patterns">
+                        <thead>
+                            <tr><th>Barcode</th><th>Pattern</th><th>Length</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var (barcode, instructions) in solution.Barcodes.Take(PreviewLimit))
+                            {
+                                <tr>
+                                    <th scope="row" title="@barcode">@barcode</th>
+                                    <td title="@instructions">
+                                        @foreach (var color in instructions.Take(8))
+                                        {
+                                            <span class="waypoint" data-color="@color">@color</span>
+                                        }
+                                        @if (instructions.Length > 8)
+                                        {
+                                            <span>…</span>
+                                        }
+                                    </td>
+                                    <td>@instructions.Length</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    @if (solution.Barcodes.Count > PreviewLimit)
+                    {
+                        <p class="pending">Showing the first @PreviewLimit barcodes. The total includes all @solution.Barcodes.Count.ToString("N0").</p>
+                    }
+                }
+            </ResultCard>
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(4);
+    private const int PreviewLimit = 6;
+    private const string Example = "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???";
+    private ElementReference editor;
+    private string input = "";
+    private Solution? solution;
+    private string? error;
+
+    protected override void OnInitialized() => LoadExample();
+
+    private void LoadExample()
+    {
+        input = Example;
+        Run();
+    }
+
+    private void Edited()
+    {
+        solution = null;
+        error = null;
+    }
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
+
+    private void Run()
+    {
+        try
+        {
+            solution = Solver.Solve(input);
+            error = null;
+        }
+        catch (InvalidDataException ex)
+        {
+            solution = null;
+            error = ex.Message;
+        }
+    }
+}

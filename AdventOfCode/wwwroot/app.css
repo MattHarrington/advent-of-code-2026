@@ -332,7 +332,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 
 .forest .input-panel > .row { flex-wrap: wrap; }
 .forest select { max-width: 100%; }
-.forest code { color: var(--mint); font: bold 1.1em var(--mono); }
+.forest code, .pier code { color: var(--mint); font: bold 1.1em var(--mono); }
 .forest textarea {
     margin-top: 16px;
     min-height: 204px;
@@ -359,6 +359,32 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .square-counts tbody { font: 1rem/2.25 var(--mono); }
 .bar-track { width: 100%; padding-inline: 12px 20px; }
 .bar-track span { display: block; min-width: 2px; height: 8px; border-radius: 4px; background: var(--mint); }
+
+.pier textarea { margin-top: 16px; min-height: 204px; }
+.pier .answers { grid-template-rows: auto; align-self: start; }
+.pier table {
+    table-layout: fixed;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    border-spacing: 0;
+    text-align: left;
+}
+.pier thead th { color: var(--muted); font-size: .875rem; font-weight: 500; padding: 14px 0 8px; }
+.pier tr > :last-child { width: 3.5rem; text-align: right; }
+.pier tbody th, .pier td {
+    font: .9375rem/2.5 var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pier tbody th { padding-right: .375rem; font-size: .875rem; }
+.pier .waypoint {
+    width: 1.15em;
+    height: 1.8em;
+    margin-right: 2px;
+    border-radius: 3px;
+    font-size: .875rem;
+}
 
 #guide { width: min(90%, 450px); color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
