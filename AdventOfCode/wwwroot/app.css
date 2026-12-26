@@ -331,7 +331,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .route-preview .waypoint { width: 28px; height: 28px; }
 .route-preview li:first-child .waypoint { color: #ff8187; background: none; border: 1px solid; }
 
-.forest code, .pier code { color: var(--mint); font: bold 1.1em var(--mono); }
+.forest code, .pier code, .airfield code { color: var(--mint); font: bold 1.1em var(--mono); }
 .forest textarea {
     margin-top: 16px;
     min-height: 204px;
@@ -417,6 +417,62 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     font: .9375rem/1.75rem var(--mono);
     overflow-wrap: anywhere;
 }
+
+.airfield code { white-space: nowrap; }
+.airfield textarea { margin-top: 16px; min-height: 220px; }
+.airfield .input-panel > .row { flex-wrap: wrap; }
+.airfield .answers { grid-template-rows: auto auto; align-self: start; }
+.light-grid {
+    width: min(100%, 20rem);
+    table-layout: fixed;
+    border-spacing: 0;
+    margin: auto;
+    text-align: center;
+    font: 1rem var(--mono);
+}
+.light-grid caption { color: var(--muted); font: .9375rem "Segoe UI", system-ui, sans-serif; padding-bottom: 10px; }
+.light-grid td { position: relative; padding: 14px 4px; }
+.light-grid td:not(:last-child)::after, .light-grid tr:not(:last-child) td::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: #506989;
+    width: 100%;
+    height: 2px;
+}
+.light-grid tr:not(:last-child) td::before { width: 2px; height: 100%; }
+.light-grid span {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: .375rem;
+    overflow-wrap: anywhere;
+    background: #203451;
+    border: 1px solid #547196;
+    border-radius: 2rem;
+}
+.light-grid .center {
+    background: var(--mint);
+    color: #092b25;
+    font-weight: bold;
+    border-color: var(--mint);
+    box-shadow: 0 0 0 5px #70eab91c, 0 0 24px #70eab938;
+}
+.reference-lights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin: 0;
+}
+.reference-lights dt { color: var(--muted); font-size: .875rem; }
+.reference-lights dd { margin: 4px 0 0; font: 1rem var(--mono); }
 
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }

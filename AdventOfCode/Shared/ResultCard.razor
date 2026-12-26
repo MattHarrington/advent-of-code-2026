@@ -18,21 +18,22 @@
             </button>
         }
     </div>
-    @if (Value is { } answer)
+    @if (Value?.ToString() is { } answer)
     {
-        <output @key="answer" class="@(answer.ToString().Length > 14 ? "long" : null)">@answer</output>
+        <output @key="answer" class="@(answer.Length > 14 ? "long" : null)">@answer</output>
         @ChildContent
     }
     else
     {
-        <p class="pending">Run the solver to see this answer.</p>
+        <p class="pending">@(PendingMessage ?? "Run the solver to see this answer.")</p>
     }
 </section>
 
 @code {
     [Parameter] public int Part { get; set; }
     [Parameter] public string Description { get; set; } = "";
-    [Parameter] public System.Numerics.BigInteger? Value { get; set; }
+    [Parameter] public object? Value { get; set; }
+    [Parameter] public string? PendingMessage { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string copyLabel = "Copy";
@@ -41,7 +42,7 @@
     {
         try
         {
-            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value.ToString());
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value?.ToString());
             copyLabel = "Copied";
         }
         catch (JSException)

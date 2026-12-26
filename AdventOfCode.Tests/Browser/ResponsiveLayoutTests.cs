@@ -1,3 +1,5 @@
+using System.Text;
+using AdventOfCode.Tests.Days.Day06;
 using Microsoft.Playwright;
 using Xunit.Abstractions;
 using static Microsoft.Playwright.Assertions;
@@ -76,6 +78,27 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             await Expect(page.GetByRole(AriaRole.Meter)).ToHaveAttributeAsync("value", "1");
             await Expect(page.Locator(".display-groups dd").Last).ToHaveTextAsync("123456789012345678901234567890");
             await CheckLayoutAsync(page, width);
+        }, "-input");
+
+    [Fact]
+    public Task Day06SwitchesBetweenTheExampleAndAnUploadedManualOnPhones() =>
+        CheckPageAsync("/day/06", 320, 568, async (page, _) =>
+        {
+            var answers = page.Locator("output");
+            await Expect(answers).ToHaveTextAsync(["6", "12,22"], new() { Timeout = 15000 });
+            await page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload
+            {
+                Name = "manual.txt",
+                MimeType = "text/plain",
+                Buffer = Encoding.UTF8.GetBytes(TestManual.Puzzle(0, 3))
+            });
+            await Expect(answers).ToHaveTextAsync(["10544", "32,42"]);
+            await Expect(page.Locator("#part-2")).ToContainTextAsync("Light 2026");
+            await Expect(page.Locator(".reference-lights dd")).ToHaveTextAsync(["47,30", "29,59", "56,35"]);
+            await CheckLayoutAsync(page, 320);
+
+            await page.GetByRole(AriaRole.Button, new() { Name = "Reset" }).TapAsync();
+            await Expect(answers).ToHaveTextAsync(["6", "12,22"]);
         }, "-input");
 
     private async Task CheckPageAsync(string route, int width, int height, Func<IPage, string, Task> check, string suffix = "")

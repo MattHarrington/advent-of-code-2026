@@ -2,7 +2,7 @@
 
 Codex wrote all the code in this repository, including the Blazor app, puzzle solutions, and tests.
 
-One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
+One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), [Day 06](AdventOfCode/Days/Day06), and placeholders for Days 07–12.
 
 ## Run locally
 
@@ -30,6 +30,8 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 05 · Rhythmic Factory](https://adventofcode.com/2026/day/5) starts with the example buttons. Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. Part 1 allows up to three presses and shows up to 16 values per group. Part 2 allows unlimited presses but ignores any press that would exceed 9999. Both answers sum all distinct values reachable from zero. The example gives 4268 for Part 1 and 35332647 for Part 2.
 
+[Day 06 · Obscured Airfield](https://adventofcode.com/2026/day/6) opens with the nine-light example. Select **Open file** to solve a wiring manual up to 5 MB, or select **Clear**, paste one entry per line, and select **Run solver**. Part 1 reconstructs the grid from wire distances and highlights the center light. Part 2 places lights 1, 2 and 3 at `47,30`, `29,59` and `56,35`, then reports the coordinates of light 2026 as `x,y`. The example uses its own reference coordinates and asks for light 7. Its answers are `6` and `12,22`.
+
 Pasted input and selected files stay in your browser.
 
 ## Run tests
@@ -55,7 +57,7 @@ The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app 
 
 Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net11.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
 
-Days 01–05 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day05`.
+Days 01–06 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day06`.
 
 ## Implement another day
 
