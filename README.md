@@ -2,11 +2,11 @@
 
 Codex wrote all the code in this repository, including the Blazor app, puzzle solutions, and tests.
 
-One .NET 10 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
+One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), and placeholders for Days 06–12.
 
 ## Run locally
 
-With the .NET 10 SDK or later installed, run this command from the repository root.
+With the .NET 11 SDK or later installed, run this command from the repository root.
 
 ```sh
 dotnet run --project AdventOfCode
@@ -32,7 +32,7 @@ The [xUnit test project](AdventOfCode.Tests) includes solver, bUnit component an
 
 ```sh
 dotnet build AdventOfCode.Tests
-pwsh AdventOfCode.Tests/bin/Debug/net10.0/playwright.ps1 install chromium --only-shell
+pwsh AdventOfCode.Tests/bin/Debug/net11.0/playwright.ps1 install chromium --only-shell
 ```
 
 On Linux hosts that need system libraries, add `--with-deps` to the install command. See [Playwright browser installation](https://playwright.dev/dotnet/docs/browsers).
@@ -47,7 +47,7 @@ dotnet test --filter "Category!=Browser"
 
 The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app on a temporary loopback port and shut it down after the run. They check the calendar, all 12 days and the 404 page at 320 × 568, 390 × 844, 430 × 932, 768 × 1024 and 1440 × 900. They check for horizontal scrolling, overlapping controls, clipping and unreachable buttons. On solver pages they also open the guide, clear and rerun the example, and compare screenshots of the answer cards before and after that interaction. The comparison uses the same browser session so it does not require stored reference images.
 
-Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net10.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
+Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net11.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
 
 Days 01–05 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day05`.
 
