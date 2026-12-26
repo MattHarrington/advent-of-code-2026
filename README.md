@@ -12,17 +12,23 @@ With the .NET 11 SDK or later installed, run this command from the repository ro
 dotnet run --project AdventOfCode
 ```
 
-Open the [calendar](http://localhost:5144/). In VS Code, the **Advent of Code 2026 (Blazor WebAssembly)** launch configuration builds and starts the app.
+In VS Code, the **Advent of Code 2026 (Blazor WebAssembly)** launch configuration builds and starts the app.
 
-[Day 01 · ID Frequencies](http://localhost:5144/day/01) opens with a ten-line example. Select **Clear**, paste one integer per line, and select **Run solver**. You can also use **Open file** to load a text file up to 5 MB. **Reset** restores the example.
+Once the app is running, open the [local calendar](http://localhost:5144/) and choose a day to run its solver.
 
-[Day 02 · Fulminating Farmland](http://localhost:5144/day/02) starts with `obbvb` from the [official puzzle](https://adventofcode.com/2026/day/2). Select **Clear**, paste a program using `r`, `o`, `y`, `g`, `b`, and `v`, then select **Run solver**. The first answer follows the original program. The second gives the maximum distance after rearrangement. Each preview shows the first five moves at most. The example picker also includes the [Part 2 examples](https://forum.elixirforum.com/t/advent-of-code-2026-day-2/77612).
+## Puzzle solvers
 
-[Day 03 · Foggy Forest](http://localhost:5144/day/03) starts with the nine-tree example. Choose any of the 16 examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares by side length. Part 2 includes squares at every rotation. The nine trees form five grid-aligned squares and one diamond, giving six squares in total.
+The titles below link to the original puzzles on Advent of Code.
 
-[Day 04 · Perilous Pier](http://localhost:5144/day/04) opens with the [Part 1 example](https://adventofcode.com/2026/day/4). Choose either example or select **Clear**, paste the document with its line breaks, and select **Run solver**. Part 1 adds the shortest pattern lengths for all lines. Part 2 joins the original lines, keeping each `?` unknown, and finds one repeating pattern. The Part 2 example needs 16 instructions to print 70 colors.
+[Day 01 · Dusty Shed](https://adventofcode.com/2026/day/1) opens with a ten-line example. Select **Clear**, paste one integer per line, and select **Run solver**. You can also use **Open file** to load a text file up to 5 MB. **Reset** restores the example.
 
-[Day 05 · Rhythmic Factory](http://localhost:5144/day/05) starts with the [example buttons](https://adventofcode.com/2026/day/5). Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. Part 1 allows up to three presses and shows up to 16 values per group. Part 2 allows unlimited presses but ignores any press that would exceed 9999. Both answers sum all distinct values reachable from zero. The example gives 4268 for Part 1 and 35332647 for Part 2.
+[Day 02 · Fulminating Farmland](https://adventofcode.com/2026/day/2) starts with the example program `obbvb`. Select **Clear**, paste a program using `r`, `o`, `y`, `g`, `b`, and `v`, then select **Run solver**. The first answer follows the original program. The second gives the maximum distance after rearrangement. Each preview shows the first five moves at most. The example picker also includes the [Part 2 examples](https://forum.elixirforum.com/t/advent-of-code-2026-day-2/77612).
+
+[Day 03 · Foggy Forest](https://adventofcode.com/2026/day/3) starts with the nine-tree example. Choose any of the 16 examples or paste a rectangular map of trees (`#`) and ground (`.`) and select **Run solver**. Part 1 counts grid-aligned squares by side length. Part 2 includes squares at every rotation. The nine trees form five grid-aligned squares and one diamond, giving six squares in total.
+
+[Day 04 · Perilous Pier](https://adventofcode.com/2026/day/4) opens with the Part 1 example. Choose either example or select **Clear**, paste the document with its line breaks, and select **Run solver**. Part 1 adds the shortest pattern lengths for all lines. Part 2 joins the original lines, keeping each `?` unknown, and finds one repeating pattern. The Part 2 example needs 16 instructions to print 70 colors.
+
+[Day 05 · Rhythmic Factory](https://adventofcode.com/2026/day/5) starts with the example buttons. Select **Clear**, paste the microwave buttons including the brackets, and select **Run solver**. Part 1 allows up to three presses and shows up to 16 values per group. Part 2 allows unlimited presses but ignores any press that would exceed 9999. Both answers sum all distinct values reachable from zero. The example gives 4268 for Part 1 and 35332647 for Part 2.
 
 Pasted input and selected files stay in your browser.
 

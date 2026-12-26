@@ -27,7 +27,7 @@ public class CalendarTests : BunitContext
         var app = Render<App>();
         var solved = app.FindAll(".calendar a.solved");
 
-        Assert.Contains(solved, link => link.TextContent.Contains("ID Frequencies"));
+        Assert.Contains(solved, link => link.TextContent.Contains("Dusty Shed"));
         Assert.Contains(solved, link => link.TextContent.Contains("Fulminating Farmland"));
         Assert.Contains(solved, link => link.TextContent.Contains("Foggy Forest"));
         Assert.Contains(solved, link => link.TextContent.Contains("Perilous Pier"));

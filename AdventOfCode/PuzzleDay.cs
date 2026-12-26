@@ -7,7 +7,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
 
     public static IReadOnlyList<PuzzleDay> All { get; } =
     [
-        new(1, "ID Frequencies", Solved: true),
+        new(1, "Dusty Shed", Solved: true),
         new(2, "Fulminating Farmland", Solved: true),
         new(3, "Foggy Forest", Solved: true),
         new(4, "Perilous Pier", Solved: true),

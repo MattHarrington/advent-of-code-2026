@@ -14,7 +14,7 @@ public class Day01PageTests : BunitContext
         var app = Render<App>();
 
         Assert.True(app.HasComponent<Day01Page>());
-        Assert.Equal("ID Frequencies", app.Find("h1").TextContent);
+        Assert.Equal("Dusty Shed", app.Find("h1").TextContent);
         Assert.Equal("3\n3\n5\n2\n7\n2\n3\n5\n11\n13", app.Find("textarea").GetAttribute("value"));
         Assert.Contains("10 lines", app.Find(".stats").TextContent);
         Assert.Contains("6 unique IDs", app.Find(".stats").TextContent);
