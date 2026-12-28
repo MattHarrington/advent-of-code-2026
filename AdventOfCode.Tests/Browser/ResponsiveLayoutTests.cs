@@ -101,6 +101,27 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             await Expect(answers).ToHaveTextAsync(["6", "12,22"]);
         }, "-input");
 
+    [Fact]
+    public Task Day07ShowsMissingLocationsAndLongCoordinatesOnPhones() =>
+        CheckPageAsync("/day/07", 320, 568, async (page, _) =>
+        {
+            var answer = page.Locator("output");
+            await Expect(answer).ToHaveTextAsync("10185,13797", new() { Timeout = 15000 });
+            var editor = page.Locator("textarea");
+            var run = page.GetByRole(AriaRole.Button, new() { Name = "Run solver" });
+            const string name = "NORTHERNMOSTEMERGENCYBACKUPSHOVELDEPOT";
+            var instruction = $"SHOVEL is +1,-1 from {name}";
+            await editor.FillAsync(instruction);
+            await run.TapAsync();
+            await Expect(page.GetByRole(AriaRole.Alert)).ToContainTextAsync(name);
+            await CheckLayoutAsync(page, 320);
+
+            await editor.FillAsync($"{instruction}\n{name} is at 123456789,-987654320");
+            await run.TapAsync();
+            await Expect(answer).ToHaveTextAsync("123456790,-987654321");
+            await CheckLayoutAsync(page, 320);
+        }, "-input");
+
     private async Task CheckPageAsync(string route, int width, int height, Func<IPage, string, Task> check, string suffix = "")
     {
         await using var context = await browser.NewContextAsync(width, height);
@@ -162,6 +183,8 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
 
     private static async Task<byte[]> CaptureCardsAsync(ILocator cards)
     {
+        // Closing the guide can leave the pointer hovering over Copy on narrow screens.
+        await cards.Page.Mouse.MoveAsync(0, 0);
         // Use the same scroll position so a shadow on the viewport edge isn't cropped.
         await cards.EvaluateAsync("element => element.scrollIntoView({ block: 'start' })");
         // Give the cards their own layer so the rounded borders are rasterized

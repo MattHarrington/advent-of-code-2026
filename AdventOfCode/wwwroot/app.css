@@ -331,7 +331,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .route-preview .waypoint { width: 28px; height: 28px; }
 .route-preview li:first-child .waypoint { color: #ff8187; background: none; border: 1px solid; }
 
-.forest code, .pier code, .airfield code { color: var(--mint); font: bold 1.1em var(--mono); }
+.forest code, .pier code, .airfield code, .lava code { color: var(--mint); font: bold 1.1em var(--mono); }
 .forest textarea {
     margin-top: 16px;
     min-height: 204px;
@@ -420,7 +420,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 
 .airfield code { white-space: nowrap; }
 .airfield textarea { margin-top: 16px; min-height: 220px; }
-.airfield .input-panel > .row { flex-wrap: wrap; }
+.airfield .input-panel > .row, .lava .input-panel > .row { flex-wrap: wrap; }
 .airfield .answers { grid-template-rows: auto auto; align-self: start; }
 .light-grid {
     width: min(100%, 20rem);
@@ -473,6 +473,20 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 }
 .reference-lights dt { color: var(--muted); font-size: .875rem; }
 .reference-lights dd { margin: 4px 0 0; font: 1rem var(--mono); }
+
+.lava textarea { margin-top: 16px; min-height: 15rem; font-size: .9375rem; letter-spacing: normal; }
+.lava .error { overflow-wrap: anywhere; }
+.lava .answers { grid-template-rows: auto; align-self: start; }
+.lava table { table-layout: fixed; width: 100%; border-spacing: 0; text-align: left; margin-top: 12px; }
+.lava tr > :last-child { width: 60%; text-align: right; }
+.lava thead th { color: var(--muted); font-size: .875rem; font-weight: 500; padding-bottom: 6px; }
+.lava tbody th, .lava td {
+    padding: 7px 0;
+    border-top: 1px solid var(--border);
+    font: .9375rem/1.4 var(--mono);
+    overflow-wrap: anywhere;
+}
+.lava tbody tr:last-child { color: var(--mint); }
 
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
