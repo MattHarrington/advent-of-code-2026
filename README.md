@@ -32,7 +32,7 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 06 · Obscured Airfield](https://adventofcode.com/2026/day/6) opens with the nine-light example. Select **Open file** to solve a wiring manual up to 5 MB, or select **Clear**, paste one entry per line, and select **Run solver**. Part 1 reconstructs the grid from wire distances and highlights the center light. Part 2 places lights 1, 2 and 3 at `47,30`, `29,59` and `56,35`, then reports the coordinates of light 2026 as `x,y`. The example uses its own reference coordinates and asks for light 7. Its answers are `6` and `12,22`.
 
-[Day 07 · Lava Flows](https://adventofcode.com/2026/day/7) opens with an eight-line example. Open a text file up to 5 MB or paste the instructions and select **Run solver**. Part 1 follows only the locations needed to find `SHOVEL`. The example uses seven instructions and gives `10185,13797`. The table shows up to eight locations in the order the solver found their coordinates.
+[Day 07 · Lava Flows](https://adventofcode.com/2026/day/7) accepts a text file up to 5 MB or pasted instructions. Keep every line, including repeated names. Part 1 follows the references from `SHOVEL`. Part 2 treats the clues connected to `X` as equations and eliminates the other locations. The example adds two clues to the Part 1 puzzle so you can try both parts. It gives `10185,13797` for the shovel and `9940,13827` for X.
 
 Pasted input and selected files stay in your browser.
 

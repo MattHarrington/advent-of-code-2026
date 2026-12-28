@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 
 namespace AdventOfCode.Days.Day07;
 
@@ -10,21 +11,43 @@ public readonly record struct Coordinates(decimal X, decimal Y)
     public override string ToString() => FormattableString.Invariant($"{X:G29},{Y:G29}");
 }
 
-public sealed record Solution(IReadOnlyDictionary<string, Coordinates> Locations, int InstructionCount)
+public sealed record Solution(IReadOnlyDictionary<string, Coordinates> Locations, int InstructionCount,
+    Coordinates? Part2, string? Part2Error = null, string? Part1Error = null)
 {
-    public Coordinates Part1 => Locations["SHOVEL"];
+    public Coordinates? Part1 => Locations.TryGetValue("SHOVEL", out var position) ? position : null;
 }
 
 public static class Solver
 {
-    private sealed record Instruction(Coordinates Offset, string? First = null, string? Second = null)
+    private sealed record Instruction(int Line, string Name, Coordinates Offset, string? First = null, string? Second = null)
     {
-        public int? DuplicateLine { get; set; }
+        public IEnumerable<string> Names()
+        {
+            yield return Name;
+            if (First != null) yield return First;
+            if (Second != null) yield return Second;
+        }
     }
 
     public static Solution Solve(string input)
     {
-        var (instructions, instructionCount) = ReadInstructions(input);
+        var instructions = ReadInstructions(input);
+        var mentionsX = instructions.Any(i => i.Name == "X" || i.First == "X" || i.Second == "X");
+        var (part2, error) = mentionsX ? FindX(instructions) : (null, "No instruction mentions X.");
+        try
+        {
+            var locations = FindShovel(instructions.ToLookup(i => i.Name));
+            return new Solution(locations, instructions.Count, part2, error);
+        }
+        catch (InvalidDataException ex) when (mentionsX)
+        {
+            // Keep the result or diagnostic for X even when SHOVEL is missing.
+            return new Solution(new Dictionary<string, Coordinates>(), instructions.Count, part2, error, ex.Message);
+        }
+    }
+
+    private static OrderedDictionary<string, Coordinates> FindShovel(ILookup<string, Instruction> instructions)
+    {
         var locations = new OrderedDictionary<string, Coordinates>();
         var path = new HashSet<string>();
         var pending = new Stack<string>();
@@ -34,12 +57,13 @@ public static class Solver
         Visit("SHOVEL");
         while (pending.TryPeek(out var name))
         {
-            if (!instructions.TryGetValue(name, out var instruction))
+            var definitions = instructions[name];
+            if (definitions.FirstOrDefault() is not { } instruction)
                 throw new InvalidDataException($"Missing instructions for {name}.");
-            if (instruction.DuplicateLine is int line)
-                throw new InvalidDataException($"Line {line} defines {name} more than once.");
+            if (definitions.Skip(1).FirstOrDefault() is { } duplicate)
+                throw new InvalidDataException($"Line {duplicate.Line} defines {name} more than once.");
 
-            var (offset, first, second) = instruction;
+            var (_, _, offset, first, second) = instruction;
             if (first != null && !locations.ContainsKey(first))
                 Visit(first);
             else if (second != null && !locations.ContainsKey(second))
@@ -57,7 +81,7 @@ public static class Solver
             }
         }
 
-        return new Solution(locations, instructionCount);
+        return locations;
 
         void Visit(string name)
         {
@@ -67,10 +91,111 @@ public static class Solver
         }
     }
 
-    private static (Dictionary<string, Instruction> Instructions, int Count) ReadInstructions(string input)
+    private static (Coordinates? Position, string? Error) FindX(IEnumerable<Instruction> instructions)
     {
-        var instructions = new Dictionary<string, Instruction>();
-        var count = 0;
+        // A clue can be used in either direction. Keep every occurrence of a
+        // location, but ignore unrelated groups that might contradict each other.
+        var byName = instructions.SelectMany(i => i.Names(), (i, name) => (name, i))
+            .ToLookup(pair => pair.name, pair => pair.i);
+        var seen = new HashSet<string> { "X" };
+        var pending = new Queue<string>(seen);
+        var connected = new HashSet<Instruction>();
+        while (pending.TryDequeue(out var name))
+        {
+            foreach (var clue in byName[name])
+            {
+                if (!connected.Add(clue))
+                    continue;
+                foreach (var other in clue.Names())
+                    if (seen.Add(other))
+                        pending.Enqueue(other);
+            }
+        }
+
+        // Use the same elimination steps on both coordinates. With X ordered
+        // last, a pivot for X means its row contains no other unknowns, even
+        // when the remaining locations do not all have unique coordinates.
+        var pivots = new Dictionary<string, Equation>();
+        foreach (var clue in connected)
+        {
+            var row = new Equation(clue);
+            while (row.Pivot is { } pivot && !pivots.TryAdd(pivot, row))
+                row.Eliminate(pivot, pivots[pivot]);
+
+            if (row.Contradiction)
+                return (null, "The instructions connected to X contradict each other.");
+        }
+
+        if (!pivots.TryGetValue("X", out var result))
+            return (null, "The instructions allow more than one position for X.");
+        try
+        {
+            return (result.Position(), null);
+        }
+        catch (OverflowException)
+        {
+            return (null, "The coordinates of X exceed the supported decimal range.");
+        }
+    }
+
+    private sealed class Equation
+    {
+        private readonly SortedDictionary<string, BigInteger> terms = new(StringComparer.Ordinal);
+        private BigInteger x, y;
+
+        public Equation(Instruction clue)
+        {
+            // At: A = position. From: A - B = offset. Between: 2A - B - C = 0.
+            x = (BigInteger)clue.Offset.X;
+            y = (BigInteger)clue.Offset.Y;
+            Add(clue.Name, clue.Second == null ? 1 : 2);
+            if (clue.First != null) Add(clue.First, -1);
+            if (clue.Second != null) Add(clue.Second, -1);
+        }
+
+        public string? Pivot => terms.Count == 0 ? null : terms.Keys.FirstOrDefault(name => name != "X") ?? "X";
+        public bool Contradiction => terms.Count == 0 && (!x.IsZero || !y.IsZero);
+
+        private void Add(string name, BigInteger coefficient)
+        {
+            var total = terms.GetValueOrDefault(name) + coefficient;
+            if (total.IsZero)
+                terms.Remove(name);
+            else
+                terms[name] = total;
+        }
+
+        public void Eliminate(string name, Equation other)
+        {
+            // Scale to equal coefficients before subtracting, keeping all terms integral.
+            var common = BigInteger.GreatestCommonDivisor(terms[name], other.terms[name]);
+            var scale = other.terms[name] / common;
+            var subtract = terms[name] / common;
+            if (!scale.IsOne)
+                foreach (var key in terms.Keys.ToArray())
+                    terms[key] *= scale;
+            foreach (var (key, coefficient) in other.terms)
+                Add(key, -subtract * coefficient);
+            x = scale * x - subtract * other.x;
+            y = scale * y - subtract * other.y;
+        }
+
+        public Coordinates Position()
+        {
+            var divisor = terms["X"];
+            return new Coordinates(Divide(x), Divide(y));
+
+            decimal Divide(BigInteger value)
+            {
+                var common = BigInteger.GreatestCommonDivisor(value, divisor);
+                return (decimal)(value / common) / (decimal)(divisor / common);
+            }
+        }
+    }
+
+    private static List<Instruction> ReadInstructions(string input)
+    {
+        var instructions = new List<Instruction>();
         using var reader = new StringReader(input);
         var lineNumber = 0;
         while (reader.ReadLine() is { } line)
@@ -84,16 +209,14 @@ public static class Solver
 
             var instruction = words switch
             {
-                [_, _, "at", var point] => new Instruction(ParsePair(point)),
-                [_, _, var delta, "from", var source] when IsName(source) => new Instruction(ParsePair(delta), source),
-                [_, _, "between", var a, "and", var b] when IsName(a) && IsName(b) => new Instruction(default, a, b),
+                [_, _, "at", var point] => new Instruction(lineNumber, name, ParsePair(point)),
+                [_, _, var delta, "from", var source] when IsName(source) => new Instruction(lineNumber, name, ParsePair(delta), source),
+                [_, _, "between", var a, "and", var b] when IsName(a) && IsName(b) => new Instruction(lineNumber, name, default, a, b),
                 _ => throw new InvalidDataException($"Line {lineNumber} needs a position, an offset from a location or a midpoint.")
             };
-            count++;
-            if (!instructions.TryAdd(name, instruction))
-                instructions[name].DuplicateLine ??= lineNumber;
+            instructions.Add(instruction);
         }
-        return (instructions, count);
+        return instructions;
 
         static bool IsName(string value) => value.All(c => c is >= 'A' and <= 'Z');
 

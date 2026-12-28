@@ -1,10 +1,10 @@
 @page "/day/07"
 
 <SolverHeader Day="Day">
-    <p>Start at <code>SHOVEL</code> and follow its references. A location can appear anywhere in the instructions. Once you find its coordinates, reuse them whenever its name comes up again.</p>
-    <p><code>at</code> gives the coordinates directly. For <code>from</code>, add the two offsets to the starting position. For example, moving <code>+4,-2</code> from <code>3,8</code> gives <code>7,6</code>.</p>
-    <p>For <code>between</code>, average the two x coordinates and then the two y coordinates. In the example, the shovel lies halfway between C and F.</p>
-    <p>The table shows the locations in the order the solver found their coordinates. It skips unrelated instructions, even if they refer to missing locations.</p>
+    <p>Part 1 starts at <code>SHOVEL</code> and follows its references. The table shows the locations in the order the solver found their coordinates.</p>
+    <p><code>at</code> gives a position directly. For <code>from</code>, add the offsets to the starting position. For <code>between</code>, average the two x coordinates and then the two y coordinates.</p>
+    <p>Part 2 combines all clues connected to <code>X</code>. Each clue gives an equation, even when several clues describe the same location. The solver eliminates the other names to isolate <code>X</code>.</p>
+    <p>The last two lines extend the example. G and H coincide, so the move from X to H is <code>+10,-5</code>. H is halfway to F. Double that move and work backward from F at <code>9960,13817</code> to find X at <code>9940,13827</code>.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/7" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -13,7 +13,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>Find the coordinates of the emergency backup shovel.</p>
+            <p>Find the shovel and the X marking the buried barrel.</p>
         </div>
     </div>
 
@@ -35,7 +35,7 @@
                     <InputFile @key="fileVersion" OnChange="OpenFile" disabled="@readingFile" />
                 </label>
             </div>
-            <p class="input-hint" id="location-help">Open or paste one instruction per line. Include the location named <code>SHOVEL</code>.</p>
+            <p class="input-hint" id="location-help">Open or paste one instruction per line. Keep repeated names and all clues for <code>SHOVEL</code> and <code>X</code>.</p>
             <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="location-help"
                       aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
                       wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
@@ -60,7 +60,7 @@
             </button>
         </section>
         <div class="answers" aria-live="polite">
-            <ResultCard Part="1" Description="SHOVEL (x,y)" Value="solution?.Part1">
+            <ResultCard Part="1" Description="SHOVEL (x,y)" Value="solution?.Part1" PendingMessage="@solution?.Part1Error">
                 @if (solution != null)
                 {
                     var used = solution.Locations.Count;
@@ -82,6 +82,7 @@
                     }
                 }
             </ResultCard>
+            <ResultCard Part="2" Description="X (x,y)" Value="solution?.Part2" PendingMessage="@solution?.Part2Error" />
         </div>
     </div>
 </main>
@@ -98,6 +99,8 @@
         SHOVEL is between C and F
         F is at 9960,13817
         D is between B and E
+        G is +10,-5 from X
+        H is between X and F
         """;
 
     private ElementReference editor;

@@ -106,7 +106,7 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
         CheckPageAsync("/day/07", 320, 568, async (page, _) =>
         {
             var answer = page.Locator("output");
-            await Expect(answer).ToHaveTextAsync("10185,13797", new() { Timeout = 15000 });
+            await Expect(answer).ToHaveTextAsync(["10185,13797", "9940,13827"], new() { Timeout = 15000 });
             var editor = page.Locator("textarea");
             var run = page.GetByRole(AriaRole.Button, new() { Name = "Run solver" });
             const string name = "NORTHERNMOSTEMERGENCYBACKUPSHOVELDEPOT";
@@ -119,6 +119,12 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             await editor.FillAsync($"{instruction}\n{name} is at 123456789,-987654320");
             await run.TapAsync();
             await Expect(answer).ToHaveTextAsync("123456790,-987654321");
+            await Expect(page.Locator(".pending")).ToContainTextAsync("No instruction mentions X");
+            await CheckLayoutAsync(page, 320);
+
+            await editor.FillAsync("SHOVEL is at 1,2\nM is between X and SHOVEL\nM is +6,-8 from X");
+            await run.TapAsync();
+            await Expect(answer).ToHaveTextAsync(["1,2", "-11,18"]);
             await CheckLayoutAsync(page, 320);
         }, "-input");
 

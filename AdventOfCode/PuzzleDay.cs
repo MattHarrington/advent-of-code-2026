@@ -13,7 +13,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
         new(4, "Perilous Pier", Solved: true),
         new(5, "Rhythmic Factory", Solved: true),
         new(6, "Obscured Airfield", Solved: true),
-        new(7, "Lava Flows"),
+        new(7, "Lava Flows", Solved: true),
         new(8),
         new(9),
         new(10),

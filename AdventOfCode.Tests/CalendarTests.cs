@@ -33,6 +33,7 @@ public class CalendarTests : BunitContext
         Assert.Contains(solved, link => link.TextContent.Contains("Perilous Pier"));
         Assert.Contains(solved, link => link.TextContent.Contains("Rhythmic Factory"));
         Assert.Contains(solved, link => link.TextContent.Contains("Obscured Airfield"));
+        Assert.Contains(solved, link => link.TextContent.Contains("Lava Flows"));
         Assert.Contains($"{solved.Count} of 12 solved", app.Find(".progress").TextContent);
         Assert.Equal(solved.Count, app.FindAll(".segments .complete").Count);
     }

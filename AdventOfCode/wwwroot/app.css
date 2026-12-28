@@ -474,9 +474,9 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .reference-lights dt { color: var(--muted); font-size: .875rem; }
 .reference-lights dd { margin: 4px 0 0; font: 1rem var(--mono); }
 
-.lava textarea { margin-top: 16px; min-height: 15rem; font-size: .9375rem; letter-spacing: normal; }
-.lava .error { overflow-wrap: anywhere; }
-.lava .answers { grid-template-rows: auto; align-self: start; }
+.lava textarea { margin-top: 16px; min-height: 17rem; font-size: .9375rem; letter-spacing: normal; }
+.lava .error, .lava .pending { overflow-wrap: anywhere; }
+.lava .answers { grid-template-rows: auto auto; align-self: start; }
 .lava table { table-layout: fixed; width: 100%; border-spacing: 0; text-align: left; margin-top: 12px; }
 .lava tr > :last-child { width: 60%; text-align: right; }
 .lava thead th { color: var(--muted); font-size: .875rem; font-weight: 500; padding-bottom: 6px; }
