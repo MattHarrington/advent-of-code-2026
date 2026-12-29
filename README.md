@@ -2,7 +2,7 @@
 
 Codex wrote all the code in this repository, including the Blazor app, puzzle solutions, and tests.
 
-One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), [Day 06](AdventOfCode/Days/Day06), [Day 07](AdventOfCode/Days/Day07), and placeholders for Days 08–12.
+One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), [Day 06](AdventOfCode/Days/Day06), [Day 07](AdventOfCode/Days/Day07), [Day 08](AdventOfCode/Days/Day08), and placeholders for Days 09–12.
 
 ## Run locally
 
@@ -34,6 +34,8 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 07 · Lava Flows](https://adventofcode.com/2026/day/7) accepts a text file up to 5 MB or pasted instructions. Keep every line, including repeated names. Part 1 follows the references from `SHOVEL`. Part 2 treats the clues connected to `X` as equations and eliminates the other locations. The example adds two clues to the Part 1 puzzle so you can try both parts. It gives `10185,13797` for the shovel and `9940,13827` for X.
 
+[Day 08 · Word Pass](https://adventofcode.com/2026/day/8) opens with the Part 1 example. Paste or open the three lines for the seed, password start, and password length. The solver traces each requested letter back to the seed. The example gives `dceacbed`, with the first letter coming from seed position 4.
+
 Pasted input and selected files stay in your browser.
 
 ## Run tests
@@ -59,7 +61,7 @@ The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app 
 
 Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net11.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
 
-Days 01–07 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day07`.
+Days 01–08 include solver tests and bUnit component tests covering sample answers, editing, and validation. Each placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day08`.
 
 ## Implement another day
 

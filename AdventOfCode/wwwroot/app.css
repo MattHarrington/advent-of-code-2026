@@ -420,7 +420,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 
 .airfield code { white-space: nowrap; }
 .airfield textarea { margin-top: 16px; min-height: 220px; }
-.airfield .input-panel > .row, .lava .input-panel > .row { flex-wrap: wrap; }
+.airfield .input-panel > .row, .lava .input-panel > .row, .pass .input-panel > .row { flex-wrap: wrap; }
 .airfield .answers { grid-template-rows: auto auto; align-self: start; }
 .light-grid {
     width: min(100%, 20rem);
@@ -487,6 +487,11 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
     overflow-wrap: anywhere;
 }
 .lava tbody tr:last-child { color: var(--mint); }
+
+.pass textarea { margin-top: 16px; letter-spacing: normal; }
+.pass .answers { grid-template-rows: auto; align-self: start; }
+.pass .letter-path { margin-top: 8px; font: 1rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.pass code { color: var(--mint); font: bold 1.1em var(--mono); }
 
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
