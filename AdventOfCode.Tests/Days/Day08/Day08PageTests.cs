@@ -8,20 +8,20 @@ namespace AdventOfCode.Tests.Days.Day08;
 public class Day08PageTests : BunitContext
 {
     [Fact]
-    public async Task CalendarOpensOnlyPartOneWithThePuzzleExample()
+    public async Task CalendarOpensBothPartsWithThePuzzleExample()
     {
         var app = Render<App>();
         var link = app.Find(".calendar a[href='/day/08']");
         Assert.Contains("Word Pass", link.TextContent);
-        Assert.DoesNotContain("solved", link.ClassList);
+        Assert.Contains("solved", link.ClassList);
         var navigation = Services.GetRequiredService<NavigationManager>();
         await app.InvokeAsync(() => navigation.NavigateTo(link.GetAttribute("href")!));
 
         Assert.Equal("Word Pass", app.Find("h1").TextContent);
         Assert.Equal("/", app.Find("header nav a").GetAttribute("href"));
-        Assert.Equal("dceacbed", Assert.Single(app.FindAll("output")).TextContent);
-        Assert.Empty(app.FindAll("#part-2"));
-        Assert.Equal("60 → 10 → 4", app.Find(".letter-path").TextContent);
+        Assert.Equal(["dceacbed", "edebcaac"], app.FindAll("output").Select(output => output.TextContent));
+        Assert.Equal(["60 → 10 → 4", "100000000000060 → 26534397 → 12148 → 259 → 45 → 14 → 5"],
+            app.FindAll(".letter-path").Select(path => path.TextContent));
     }
 
     [Fact]
@@ -37,9 +37,9 @@ public class Day08PageTests : BunitContext
         page.Find("textarea").Input("Seed: abc\nPassword start: 5\nPassword length: 2");
         Assert.Empty(page.FindAll("[role=alert]"));
         page.Find(".run").Click();
-        Assert.Equal("cb", page.Find("output").TextContent);
-        JSInterop.SetupVoid("navigator.clipboard.writeText", "cb").SetVoidResult();
-        page.Find(".copy").Click();
+        Assert.Equal(["cb", "ca"], page.FindAll("output").Select(output => output.TextContent));
+        JSInterop.SetupVoid("navigator.clipboard.writeText", "ca").SetVoidResult();
+        page.Find("[aria-label='Copy Part 2 answer']").Click();
         Assert.Single(JSInterop.Invocations["navigator.clipboard.writeText"]);
     }
 
@@ -49,10 +49,10 @@ public class Day08PageTests : BunitContext
         var page = Render<Day08Page>();
         var file = InputFileContent.CreateFromText("Seed: xyz\r\nPassword start: 3\r\nPassword length: 4\r\n", "seed.txt");
         page.FindComponent<InputFile>().UploadFiles(file);
-        page.WaitForAssertion(() => Assert.Equal("zxzy", page.Find("output").TextContent));
+        page.WaitForAssertion(() => Assert.Equal(["zxzy", "zyzx"], page.FindAll("output").Select(output => output.TextContent)));
         page.Find(".stats button:last-child").Click();
         Assert.Empty(page.FindAll("output, .letter-path"));
         page.Find(".stats button:first-child").Click();
-        Assert.Equal("dceacbed", page.Find("output").TextContent);
+        Assert.Equal(["dceacbed", "edebcaac"], page.FindAll("output").Select(output => output.TextContent));
     }
 }

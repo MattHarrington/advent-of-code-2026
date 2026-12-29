@@ -489,7 +489,7 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .lava tbody tr:last-child { color: var(--mint); }
 
 .pass textarea { margin-top: 16px; letter-spacing: normal; }
-.pass .answers { grid-template-rows: auto; align-self: start; }
+.pass .answers { grid-template-rows: auto auto; align-self: start; }
 .pass .letter-path { margin-top: 8px; font: 1rem/1.6 var(--mono); overflow-wrap: anywhere; }
 .pass code { color: var(--mint); font: bold 1.1em var(--mono); }
 

@@ -3,6 +3,7 @@
 <SolverHeader Day="Day">
     <p>Step 1 appends the first letter of the seed. Step 2 reads letters 2 and 3 and appends them in reverse order. With <code>abcde</code>, these steps give <code>abcdeacb</code>.</p>
     <p>Step N copies N letters starting at position N. After that step, the string has grown by 1 + 2 + … + N letters.</p>
+    <p>Part 1 uses the start you enter. Part 2 adds <code>100000000000000</code> to that position and reads the same number of letters.</p>
     <p>For each password letter, the solver finds the step that added it. The last letter of that step came from position N, the previous one from N + 1, and so on. Following these positions backward leads to a letter in the seed.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/8" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
@@ -12,7 +13,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>Find the password hidden in the extended seed.</p>
+            <p>Find both passwords hidden in the extended seed.</p>
         </div>
     </div>
 
@@ -64,6 +65,14 @@
                     <div class="display-summary">First letter <code>@solution.Part1[0]</code></div>
                     <p class="input-hint">Positions from the extended string back to the seed</p>
                     <p class="letter-path">@string.Join(" → ", solution.FirstLetterPath)</p>
+                }
+            </ResultCard>
+            <ResultCard Part="2" Description="New password" Value="solution?.Part2" PendingMessage="@solution?.Part2Error">
+                @if (solution?.Part2 is { } password)
+                {
+                    <div class="display-summary">First letter <code>@password[0]</code></div>
+                    <p class="input-hint">Positions from the extended string back to the seed</p>
+                    <p class="letter-path">@string.Join(" → ", solution.Part2FirstLetterPath)</p>
                 }
             </ResultCard>
         </div>

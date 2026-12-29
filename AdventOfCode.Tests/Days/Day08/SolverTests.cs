@@ -5,7 +5,7 @@ namespace AdventOfCode.Tests.Days.Day08;
 public class SolverTests
 {
     [Fact]
-    public void FindsTheExamplePasswordAcrossTheEndOfStepTen()
+    public void FindsBothExamplePasswordsFromTheOriginalStart()
     {
         var result = Solver.Solve("""
             Seed: abcde
@@ -15,6 +15,20 @@ public class SolverTests
 
         Assert.Equal("dceacbed", result.Part1);
         Assert.Equal([60L, 10, 4], result.FirstLetterPath);
+        Assert.Equal("edebcaac", result.Part2);
+        Assert.Equal([100_000_000_000_060L, 26_534_397, 12_148, 259, 45, 14, 5], result.Part2FirstLetterPath);
+    }
+
+    [Fact]
+    public void ChecksTheLastShiftedLetterForOverflow()
+    {
+        const long start = long.MaxValue - 100_000_000_000_000 - 1;
+        var input = $"Seed: abcde\nPassword start: {start}\nPassword length: ";
+
+        Assert.Equal("ac", Solver.Solve(input + "2").Part2);
+        var result = Solver.Solve(input + "3");
+        Assert.Null(result.Part2);
+        Assert.Contains("range", result.Part2Error);
     }
 
     [Theory]

@@ -34,7 +34,7 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 07 · Lava Flows](https://adventofcode.com/2026/day/7) accepts a text file up to 5 MB or pasted instructions. Keep every line, including repeated names. Part 1 follows the references from `SHOVEL`. Part 2 treats the clues connected to `X` as equations and eliminates the other locations. The example adds two clues to the Part 1 puzzle so you can try both parts. It gives `10185,13797` for the shovel and `9940,13827` for X.
 
-[Day 08 · Word Pass](https://adventofcode.com/2026/day/8) opens with the Part 1 example. Paste or open the three lines for the seed, password start, and password length. The solver traces each requested letter back to the seed. The example gives `dceacbed`, with the first letter coming from seed position 4.
+[Day 08 · Word Pass](https://adventofcode.com/2026/day/8) accepts three lines for the seed, password start, and password length. Part 2 automatically adds `100000000000000` to the start. The solver traces each requested letter back to the seed. The example gives `dceacbed` for Part 1 and `edebcaac` for Part 2.
 
 Pasted input and selected files stay in your browser.
 
