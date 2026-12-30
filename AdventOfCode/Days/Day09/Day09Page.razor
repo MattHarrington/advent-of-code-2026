@@ -3,7 +3,8 @@
 <SolverHeader Day="Day">
     <p>Each trace connects to exactly two neighbors. Board edges, obstructions and traces facing away rule out connections.</p>
     <p>When two neighbors point into a damaged tile, those connections fix its shape. Two remaining exits also fix the shape. Each repair gives nearby tiles new information.</p>
-    <p>Printing <code>| - F 7 L J</code> takes 2, 3, 5, 7, 11 and 13 microseconds respectively, multiplied by <code>1 + row + 1000 × column</code>. Rows and columns start at zero. Only known traces count.</p>
+    <p>Part 1 counts the traces known after these repairs. Part 2 joins paths into one loop. Connecting the ends of a path too soon would leave other traces outside the loop, so the solver rules out that connection. If a choice leads to a dead end, it tries the other option.</p>
+    <p>Printing <code>| - F 7 L J</code> takes 2, 3, 5, 7, 11 and 13 microseconds respectively, multiplied by <code>1 + row + 1000 × column</code>. Rows and columns start at zero.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/9" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -12,7 +13,7 @@
         <div class="container">
             <div class="day">@Day.Label</div>
             <h1>@Day.Title</h1>
-            <p>How long will it take to print the partially repaired mainboard?</p>
+            <p>Repair the traces into one closed loop and compare the two print times.</p>
         </div>
     </div>
 
@@ -60,8 +61,16 @@
             <ResultCard Part="1" Description="Print time (µs)" Value="solution?.Part1">
                 @if (solution != null)
                 {
-                    <p class="input-hint">Repaired board · Dots mark unresolved traces.</p>
+                    <p class="input-hint">Partial board · Dots mark unresolved traces.</p>
                     <pre>@solution.Board</pre>
+                }
+            </ResultCard>
+            <ResultCard Part="2" Description="Print time (µs)" Value="solution?.Part2"
+                        PendingMessage="@(solution == null ? null : "The traces cannot form a single closed loop.")">
+                @if (solution?.CompletedBoard is { } completed)
+                {
+                    <p class="input-hint">Completed board · One closed loop</p>
+                    <pre>@completed</pre>
                 }
             </ResultCard>
         </div>

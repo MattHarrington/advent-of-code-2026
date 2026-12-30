@@ -36,7 +36,7 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 08 · Word Pass](https://adventofcode.com/2026/day/8) accepts three lines for the seed, password start, and password length. Part 2 automatically adds `100000000000000` to the start. The solver traces each requested letter back to the seed. The example gives `dceacbed` for Part 1 and `edebcaac` for Part 2.
 
-[Day 09 · Peaceful Parlor](https://adventofcode.com/2026/day/9) accepts a rectangular board. Part 1 fills in forced trace shapes and shows the repaired board. The example takes `290521` microseconds to print.
+[Day 09 · Peaceful Parlor](https://adventofcode.com/2026/day/9) accepts a rectangular board. Part 1 fills in forced trace shapes. Part 2 connects every trace in one closed loop. The example takes `290521` microseconds to print after the first repairs and `662985` after completing the loop.
 
 Pasted input and selected files stay in your browser.
 
