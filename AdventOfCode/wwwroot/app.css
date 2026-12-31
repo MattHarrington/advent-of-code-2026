@@ -497,6 +497,11 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .parlor .answers { grid-template-rows: auto auto; align-self: start; min-width: 0; }
 .parlor pre { margin-top: 8px; max-height: 18rem; overflow: auto; font: 1rem/1.35 var(--mono); }
 
+.expanse .input-panel > .row { flex-wrap: wrap; }
+.expanse textarea { margin-top: 16px; min-height: 19rem; letter-spacing: normal; overflow-wrap: normal; }
+.expanse .answers { grid-template-rows: auto; align-self: start; min-width: 0; }
+.expanse ol { margin: 8px 0 0; max-height: 16rem; overflow: auto; font: 1rem/1.6 var(--mono); }
+
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }
 #guide::backdrop { background: #040916c4; }
