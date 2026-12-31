@@ -38,7 +38,7 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 09 · Peaceful Parlor](https://adventofcode.com/2026/day/9) accepts a rectangular board. Part 1 fills in forced trace shapes. Part 2 connects every trace in one closed loop. The example takes `290521` microseconds to print after the first repairs and `662985` after completing the loop.
 
-[Day 10 – Icy Expanse](https://adventofcode.com/2026/day/10) accepts maps separated by blank lines. Part 1 assigns each robot to a separate shelter and multiplies the minimum move counts. The built-in example opens a passage at row 5, column 16 of the second map to match the stated example result of `48384`.
+[Day 10 – Icy Expanse](https://adventofcode.com/2026/day/10) accepts maps separated by blank lines. Part 1 assigns each robot to a separate shelter and multiplies the minimum move counts. Part 2 broadcasts each instruction to the whole group and multiplies the minimum instruction counts. The built-in example opens a passage at row 5, column 16 of the second map and yields `48384` for Part 1 and `11424` for Part 2.
 
 Pasted input and selected files stay in your browser.
 

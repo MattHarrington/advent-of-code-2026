@@ -4,6 +4,7 @@
     <p>Each instruction moves one robot one square horizontally or vertically. Robots can cross paths and shelters, but a tile can hold only one robot at a time.</p>
     <p>A breadth-first search measures the shortest distance from each robot to every reachable shelter. When two robots need the same shelter, the solver checks how many moves it would cost to reassign one or more robots.</p>
     <p>Robots can take turns in a narrow passage. If a robot blocks another, the one in front can continue toward the shelter and the one behind can follow. Multiply the minimum move counts across regions to get Part 1.</p>
+    <p>In Part 2, one instruction moves every robot that can move in that direction, even if it is already in a shelter. The solver searches whole-group positions for the shortest sequence that ends with every robot in a separate shelter.</p>
     <p>The built-in example opens one blocked tile in the second region (row 5, column 16) so the third robot can reach a shelter in eight moves.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/10" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
@@ -70,6 +71,18 @@
                     </ol>
                 }
             </ResultCard>
+            <ResultCard Part="2" Description="Product of minimum broadcasts" Value="broadcast?.Part2" PendingMessage="@broadcastError">
+                @if (broadcast != null)
+                {
+                    <p class="input-hint">Minimum broadcast instructions per region</p>
+                    <ol>
+                        @foreach (var instructions in broadcast.Minimums)
+                        {
+                            <li>@instructions</li>
+                        }
+                    </ol>
+                }
+            </ResultCard>
         </div>
     </div>
 </main>
@@ -109,7 +122,9 @@
     private bool readingFile;
     private string input = "";
     private Solution? solution;
+    private BroadcastSolution? broadcast;
     private string? error;
+    private string? broadcastError;
 
     protected override void OnInitialized() => LoadExample();
 
@@ -143,7 +158,9 @@
     private void Edited()
     {
         solution = null;
+        broadcast = null;
         error = null;
+        broadcastError = null;
     }
 
     private async Task Clear()
@@ -155,15 +172,24 @@
 
     private void Run()
     {
+        Edited();
         try
         {
             solution = Solver.Solve(input);
-            error = null;
         }
         catch (InvalidDataException ex)
         {
-            solution = null;
             error = ex.Message;
+            return;
+        }
+
+        try
+        {
+            broadcast = Solver.SolveBroadcast(input);
+        }
+        catch (InvalidDataException ex)
+        {
+            broadcastError = ex.Message;
         }
     }
 }

@@ -3,14 +3,45 @@ using System.Numerics;
 namespace AdventOfCode.Days.Day10;
 
 public sealed record Solution(BigInteger Part1, IReadOnlyList<long> Minimums);
+public sealed record BroadcastSolution(BigInteger Part2, IReadOnlyList<int> Minimums);
 
 public static class Solver
 {
     public static Solution Solve(string input)
     {
         var minimums = new List<long>();
-        var rows = new List<string>();
         var product = BigInteger.One;
+        foreach (var region in ReadRegions(input))
+        {
+            var moves = MinimumMoves(region);
+            minimums.Add(moves);
+            product *= moves;
+        }
+        return new Solution(product, minimums);
+    }
+
+    public static BroadcastSolution SolveBroadcast(string input)
+    {
+        var minimums = new List<int>();
+        var product = BigInteger.One;
+        foreach (var region in ReadRegions(input))
+        {
+            var instructions = BroadcastSearch.FindMinimum(region.Rows, region.Robots, region.Shelters);
+            if (instructions == null)
+                throw new InvalidDataException($"Region {region.Number} has no broadcast sequence that shelters every robot.");
+
+            minimums.Add(instructions.Value);
+            product *= instructions.Value;
+        }
+        return new BroadcastSolution(product, minimums);
+    }
+
+    private sealed record Region(int Number, IReadOnlyList<string> Rows, int[] Robots, int[] Shelters);
+
+    private static IEnumerable<Region> ReadRegions(string input)
+    {
+        var rows = new List<string>();
+        var number = 0;
         using var reader = new StringReader(input);
         while (true)
         {
@@ -21,22 +52,18 @@ public static class Solver
             }
             else if (rows.Count > 0)
             {
-                var moves = MinimumMoves(rows, minimums.Count + 1);
-                minimums.Add(moves);
-                product *= moves;
-                rows.Clear();
+                yield return ParseRegion(rows, ++number);
+                rows = new List<string>();
             }
             if (line == null)
                 break;
         }
 
-        if (minimums.Count == 0)
+        if (number == 0)
             throw new InvalidDataException("Enter at least one region.");
-
-        return new Solution(product, minimums);
     }
 
-    private static long MinimumMoves(List<string> rows, int region)
+    private static Region ParseRegion(List<string> rows, int region)
     {
         var width = rows[0].Length;
         var robots = new List<int>();
@@ -64,13 +91,20 @@ public static class Solver
         if (robots.Count > shelters.Count)
             throw new InvalidDataException($"Region {region} has too few shelters.");
 
+        return new Region(region, rows, robots.ToArray(), shelters.ToArray());
+    }
+
+    private static long MinimumMoves(Region region)
+    {
+        var (number, rows, robots, shelters) = region;
+        var width = rows[0].Length;
         // Optimal routes have no directed cycle (remove it to save moves).
         // Follow remaining moves from an occupied tile to the first empty tile,
         // then move its predecessor there. Robots are interchangeable.
-        var costs = new int[robots.Count, shelters.Count];
+        var costs = new int[robots.Length, shelters.Length];
         var distance = new int[width * rows.Count];
         var queue = new Queue<int>();
-        for (var robot = 0; robot < robots.Count; robot++)
+        for (var robot = 0; robot < robots.Length; robot++)
         {
             Array.Fill(distance, -1);
             distance[robots[robot]] = 0;
@@ -93,11 +127,11 @@ public static class Solver
                 }
             }
 
-            for (var shelter = 0; shelter < shelters.Count; shelter++)
+            for (var shelter = 0; shelter < shelters.Length; shelter++)
                 costs[robot, shelter] = distance[shelters[shelter]];
         }
 
-        return Assign(costs, region);
+        return Assign(costs, number);
     }
 
     private static long Assign(int[,] costs, int region)
