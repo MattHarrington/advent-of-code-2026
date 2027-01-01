@@ -502,9 +502,9 @@ output.long { font-size: clamp(1.25rem, 2.1vw, 2rem); }
 .expanse .answers { grid-template-rows: auto auto; align-self: start; min-width: 0; }
 .expanse ol { margin: 8px 0 0; max-height: 16rem; overflow: auto; font: 1rem/1.6 var(--mono); }
 
-.warehouse .input-panel > .row { flex-wrap: wrap; }
-.warehouse textarea { margin-top: 16px; min-height: 20rem; letter-spacing: normal; }
-.warehouse .answers { grid-template-rows: auto; align-self: start; }
+:is(.warehouse, .workshop) .input-panel > .row { flex-wrap: wrap; }
+:is(.warehouse, .workshop) textarea { margin-top: 16px; min-height: 20rem; letter-spacing: normal; }
+:is(.warehouse, .workshop) .answers { grid-template-rows: auto; align-self: start; }
 
 #guide { width: min(90%, 450px); max-height: 90dvh; overflow: auto; color: inherit; }
 #guide p { color: #c4d1e4; margin-top: 1em; line-height: 1.5; }

@@ -18,7 +18,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
         new(9, "Peaceful Parlor", Solved: true),
         new(10, "Icy Expanse", Solved: true),
         new(11, "Sprawling Warehouse", Solved: true),
-        new(12)
+        new(12, "Unfathomable Workshop")
     ];
 
     public static PuzzleDay Get(int number) => All[number - 1];

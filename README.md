@@ -2,7 +2,7 @@
 
 Codex wrote all the code in this repository, including the Blazor app, puzzle solutions, and tests.
 
-One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), [Day 06](AdventOfCode/Days/Day06), [Day 07](AdventOfCode/Days/Day07), [Day 08](AdventOfCode/Days/Day08), [Day 09](AdventOfCode/Days/Day09), [Day 10](AdventOfCode/Days/Day10), [Day 11](AdventOfCode/Days/Day11), and a placeholder for Day 12.
+One .NET 11 Blazor WebAssembly app hosts all 12 days. The calendar at `/` links to [Day 01](AdventOfCode/Days/Day01), [Day 02](AdventOfCode/Days/Day02), [Day 03](AdventOfCode/Days/Day03), [Day 04](AdventOfCode/Days/Day04), [Day 05](AdventOfCode/Days/Day05), [Day 06](AdventOfCode/Days/Day06), [Day 07](AdventOfCode/Days/Day07), [Day 08](AdventOfCode/Days/Day08), [Day 09](AdventOfCode/Days/Day09), [Day 10](AdventOfCode/Days/Day10), [Day 11](AdventOfCode/Days/Day11), and [Day 12](AdventOfCode/Days/Day12).
 
 ## Run locally
 
@@ -42,6 +42,8 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 11 · Sprawling Warehouse](https://adventofcode.com/2026/day/11) accepts a logistics program. Part 1 starts the accumulator at 2026 and runs each instruction whose condition permits it. The example reports location ID `3545`.
 
+[Day 12 - Unfathomable Workshop](https://adventofcode.com/2026/day/12) accepts a workshop schematic. Part 1 finds the shortest left-to-right route after eight recursive expansions. The example takes 19472200 steps.
+
 Pasted input and selected files stay in your browser.
 
 ## Run tests
@@ -67,7 +69,7 @@ The [browser tests](AdventOfCode.Tests/Browser) serve the built WebAssembly app 
 
 Failed browser cases save full-page screenshots under `AdventOfCode.Tests/bin/Debug/net11.0/TestResults/` (use `Release` for release builds). Screenshot mismatches also save both versions of the answer cards.
 
-Days 01-11 include solver tests and bUnit component tests covering sample answers, editing, and validation. The Day 12 placeholder has tests for its route and navigation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day11`.
+All 12 days include solver tests and bUnit component tests covering sample answers, editing, and validation. To run the component and solver tests for one day, use `dotnet test --filter FullyQualifiedName~Days.Day11`.
 
 ## Implement another day
 
