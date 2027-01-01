@@ -40,7 +40,11 @@ public class ResponsiveLayoutTests(BrowserFixture browser, ITestOutputHelper out
             if (route == "/")
                 await Expect(page.Locator(".calendar .tile")).ToHaveCountAsync(12);
             if (day?.Title != null)
-                await Expect(page.Locator("output")).ToHaveCountAsync(day.Solved ? 2 : 1);
+            {
+                // Day 12 Part 2 is the finale and has no computed answer.
+                var answerCount = day.Solved && day.Number != 12 ? 2 : 1;
+                await Expect(page.Locator("output")).ToHaveCountAsync(answerCount);
+            }
 
             await CheckLayoutAsync(page, width);
 

@@ -6,11 +6,15 @@ namespace AdventOfCode.Tests.Days.Day12;
 public class Day12PageTests : BunitContext
 {
     [Fact]
-    public void OpensWithTheOfficialPartOneAnswer()
+    public void OpensWithTheOfficialPartOneAnswerAndExplainsTheFinalStar()
     {
         var page = Render<Day12Page>();
         Assert.Equal("Unfathomable Workshop", page.Find("h1").TextContent);
         Assert.Equal("19472200", Assert.Single(page.FindAll("output")).TextContent);
+        var finale = page.Find("[aria-labelledby=part-2]");
+        Assert.Contains("other 23 stars", finale.TextContent);
+        Assert.Equal("https://adventofcode.com/2026/day/12", finale.QuerySelector("a")?.GetAttribute("href"));
+        Assert.True(PuzzleDay.Get(12).Solved);
     }
 
     [Fact]

@@ -42,7 +42,7 @@ The titles below link to the original puzzles on Advent of Code.
 
 [Day 11 · Sprawling Warehouse](https://adventofcode.com/2026/day/11) accepts a logistics program. Part 1 starts the accumulator at 2026 and runs each instruction whose condition permits it. The example reports location ID `3545`.
 
-[Day 12 - Unfathomable Workshop](https://adventofcode.com/2026/day/12) accepts a workshop schematic. Part 1 finds the shortest left-to-right route after eight recursive expansions. The example takes 19472200 steps.
+[Day 12 - Unfathomable Workshop](https://adventofcode.com/2026/day/12) accepts a workshop schematic. Part 1 finds the shortest left-to-right route after eight recursive expansions. The example takes 19472200 steps. Part 2 has no solver input; earn the other 23 stars and claim the final star on Advent of Code.
 
 Pasted input and selected files stay in your browser.
 
