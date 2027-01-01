@@ -1,8 +1,8 @@
 @page "/day/11"
 
 <SolverHeader Day="Day">
-    <p>Start the accumulator at item number 2026. Each instruction either adds a number to it or subtracts it from a number.</p>
-    <p>Check any condition against the current accumulator before running the instruction. Equality never satisfies a strict comparison. After the last instruction, the accumulator holds the location ID.</p>
+    <p>Part 1 starts the accumulator at 2026 and reports the resulting location ID. Part 2 counts all integer starting IDs, including negative ones, that end at item number 2026.</p>
+    <p>Each instruction either adds a number to the accumulator or subtracts the accumulator from a number. Check any condition before applying the instruction. Equality never satisfies a strict comparison.</p>
     <p><a class="back" href="https://adventofcode.com/2026/day/11" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
 </SolverHeader>
 
@@ -43,7 +43,8 @@
             <button class="run" @onclick="Run" disabled="@readingFile">@(readingFile ? "Reading file." : "Run solver")</button>
         </section>
         <div class="answers" aria-live="polite">
-            <ResultCard Part="1" Description="Location ID" Value="answer" />
+            <ResultCard Part="1" Description="Location ID" Value="part1" />
+            <ResultCard Part="2" Description="Matching location IDs" Value="part2" />
         </div>
     </div>
 </main>
@@ -69,7 +70,8 @@
     private int fileVersion;
     private bool readingFile;
     private string input = "";
-    private string? answer;
+    private string? part1;
+    private string? part2;
     private string? error;
 
     protected override void OnInitialized() => LoadExample();
@@ -103,7 +105,8 @@
 
     private void Edited()
     {
-        answer = null;
+        part1 = null;
+        part2 = null;
         error = null;
     }
 
@@ -119,7 +122,9 @@
         Edited();
         try
         {
-            answer = Solver.Solve(input).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var answers = Solver.SolveBoth(input);
+            part1 = answers.Part1.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            part2 = answers.Part2.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
         catch (InvalidDataException ex)
         {
