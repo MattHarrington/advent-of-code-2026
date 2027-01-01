@@ -1,3 +1,129 @@
 @page "/day/11"
 
-<DayPlaceholder Number="11" />
+<SolverHeader Day="Day">
+    <p>Start the accumulator at item number 2026. Each instruction either adds a number to it or subtracts it from a number.</p>
+    <p>Check any condition against the current accumulator before running the instruction. Equality never satisfies a strict comparison. After the last instruction, the accumulator holds the location ID.</p>
+    <p><a class="back" href="https://adventofcode.com/2026/day/11" target="_blank" rel="noopener noreferrer">Open the original puzzle ↗</a></p>
+</SolverHeader>
+
+<main class="warehouse">
+    <div class="hero">
+        <div class="container">
+            <div class="day">@Day.Label</div>
+            <h1>@Day.Title</h1>
+            <p>Run the warehouse logistics program to find item 2026.</p>
+        </div>
+    </div>
+
+    <div class="container workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="row">
+                <h2 id="input-title">Logistics program</h2>
+                <label class="file-button">
+                    Open file
+                    <InputFile @key="fileVersion" OnChange="OpenFile" disabled="@readingFile" />
+                </label>
+            </div>
+            <p class="input-hint" id="program-help">Enter one accumulator instruction per line.</p>
+            <textarea @ref="editor" aria-labelledby="input-title" aria-describedby="program-help"
+                      aria-invalid="@(error == null ? "false" : "true")" placeholder="Paste your puzzle input here"
+                      spellcheck="false" autocapitalize="off" autocomplete="off"
+                      disabled="@readingFile" @bind="input" @bind:event="oninput" @bind:after="Edited"></textarea>
+            <div class="row stats">
+                <span>@input.Length.ToString("N0") @(input.Length == 1 ? "character" : "characters")</span>
+                <div class="actions">
+                    <button class="quiet" @onclick="LoadExample" disabled="@readingFile">Reset</button>
+                    <button class="quiet" @onclick="Clear" disabled="@readingFile">Clear</button>
+                </div>
+            </div>
+            @if (error != null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <button class="run" @onclick="Run" disabled="@readingFile">@(readingFile ? "Reading file." : "Run solver")</button>
+        </section>
+        <div class="answers" aria-live="polite">
+            <ResultCard Part="1" Description="Location ID" Value="answer" />
+        </div>
+    </div>
+</main>
+
+@code {
+    private static readonly PuzzleDay Day = PuzzleDay.Get(11);
+    private const string Example = """
+        acc = acc + 48 if acc < 460
+        acc = 1538 - acc
+        acc = 2109 - acc if acc > 1055
+        acc = acc + 513
+        acc = acc + -8 if acc > 1554
+        acc = 3937 - acc
+        acc = 4773 - acc if acc > 2385
+        acc = acc + 1 if acc > 2380
+        acc = 4765 - acc if acc < 2382
+        acc = acc + -1 if acc < 2384
+        acc = 4769 - acc if acc < 2385
+        acc = acc + -359
+        """;
+
+    private ElementReference editor;
+    private int fileVersion;
+    private bool readingFile;
+    private string input = "";
+    private string? answer;
+    private string? error;
+
+    protected override void OnInitialized() => LoadExample();
+
+    private void LoadExample()
+    {
+        input = Example;
+        Run();
+    }
+
+    private async Task OpenFile(InputFileChangeEventArgs args)
+    {
+        readingFile = true;
+        Edited();
+        try
+        {
+            using var reader = new StreamReader(args.File.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+            input = (await reader.ReadToEndAsync()).ReplaceLineEndings("\n");
+            Run();
+        }
+        catch (Exception ex) when (ex is IOException or JSException)
+        {
+            error = "Could not open this file. Choose a text file up to 5 MB.";
+        }
+        finally
+        {
+            readingFile = false;
+            fileVersion++;
+        }
+    }
+
+    private void Edited()
+    {
+        answer = null;
+        error = null;
+    }
+
+    private async Task Clear()
+    {
+        input = "";
+        Edited();
+        await editor.FocusAsync();
+    }
+
+    private void Run()
+    {
+        Edited();
+        try
+        {
+            answer = Solver.Solve(input).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        catch (InvalidDataException ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

@@ -17,7 +17,7 @@ public sealed record PuzzleDay(int Number, string? Title = null, bool Solved = f
         new(8, "Word Pass", Solved: true),
         new(9, "Peaceful Parlor", Solved: true),
         new(10, "Icy Expanse", Solved: true),
-        new(11),
+        new(11, "Sprawling Warehouse"),
         new(12)
     ];
 
